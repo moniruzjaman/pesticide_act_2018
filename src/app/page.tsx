@@ -896,6 +896,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
             { title: "সার সুপারিশমালা হ্যান্ডবই ২০২৪", href: "https://moniruzjaman.github.io/frg-2024-ebook/", image: "https://moniruzjaman.github.io/frg-2024-ebook/og-image.jpg?v=4" },
             { title: "নার্সারি আইন, ২০০৮", href: "https://moniruzjaman.github.io/nursery-guidelines-2008/", image: "https://moniruzjaman.github.io/nursery-guidelines-2008/og-image.jpg" },
             { title: "CABI Smart Crop Diagnosis", href: "https://cabi-diagnosis.vercel.app/", image: "https://cabi-diagnosis.vercel.app/og-share.png" },
+            { title: "Author Portfolio", href: "https://moniruzjaman.github.io/portfolio/", image: "https://moniruzjaman.github.io/portfolio/portrait.jpg" },
           ].map((item) => (
             <a
               key={item.title}
