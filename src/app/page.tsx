@@ -861,69 +861,120 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
             </div>
           </div>
           <div className="relative min-h-[230px] lg:min-h-full">
-            <LearningScene scene="hero" className="absolute inset-0 h-full w-full" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073d30]/55 via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#073d30]/30" />
-            <div className="absolute bottom-4 right-4 rounded-xl border border-white/20 bg-[#062f26]/75 px-4 py-2 text-right shadow-lg backdrop-blur">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-100/70">Field to future</p>
-              <p className="font-serif-bn text-sm font-bold text-white">সচেতন বিক্রেতা · সুরক্ষিত কৃষক</p>
+            <div className="absolute inset-0 bg-[#062f26]">
+              <img
+                src="/og-image.png?v=2"
+                alt="বালাইনাশক আইন, ২০১৮ — নিরাপদ কৃষি, সঠিক ব্যবহার ও নিরাপদ খাদ্য"
+                className="h-full w-full object-contain p-2 sm:p-3"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="absolute bottom-3 right-3 rounded-lg border border-white/20 bg-[#062f26]/90 px-3 py-2 text-right shadow-lg backdrop-blur">
+              <p className="text-[10px] uppercase tracking-[0.12em] text-emerald-100/80">Field to Market · Safe Food</p>
+              <p className="font-serif-bn text-xs font-bold text-white">নিরাপদ মাঠ · নিরাপদ বাজার</p>
             </div>
           </div>
         </div>
         <div className="hero-bottomline h-1.5 w-full" />
       </Card>
 
-      {/* AgriChem Guide — featured companion app */}
-      <Card className="border-2 border-[#006a4e] bg-white overflow-hidden">
-        <div className="flex flex-col md:flex-row items-stretch">
-          {/* Left: icon/preview */}
-          <div className="md:w-48 flex-shrink-0 bg-gradient-to-br from-[#006a4e] to-[#004d38] flex items-center justify-center p-6">
-            <img
-              src="/agrichem-128.png"
-              alt="AgriChem Guide"
-              className="w-28 h-28 md:w-32 md:h-32 rounded-2xl shadow-lg"
-            />
+      {/* Connected agriculture learning library */}
+      <section id="learning-library" className="space-y-4 scroll-mt-24">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-[#c7912c]">CONNECTED LEARNING ECOSYSTEM</p>
+            <h3 className="font-serif-bn text-xl md:text-2xl font-bold text-[#004d38]">কৃষি জ্ঞান ও নিরাপত্তার সহযোগী অ্যাপ</h3>
+            <p className="text-sm text-[#3d5a4a] mt-1">আইন জানা থেকে রোগ নির্ণয়, নিরাপদ ব্যবহার, প্রশিক্ষণ ও বাজারমুখী জ্ঞান—এক জায়গায় প্রয়োজনীয় রিসোর্স।</p>
           </div>
-          {/* Right: content */}
-          <div className="flex-1 p-5 md:p-6 flex flex-col justify-center">
-            <div className="flex items-center gap-2 mb-2">
-              <Badge className="bg-[#f42a41] text-white hover:bg-[#f42a41] text-[10px]">নতুন</Badge>
-              <span className="text-[11px] text-[#5a7568] font-sans-bn">সহযোগী অ্যাপ</span>
-            </div>
-            <h3 className="font-serif-bn font-bold text-[#004d38] text-lg md:text-xl mb-1.5">
-              AgriChem Guide & Pest Control Database
-            </h3>
-            <p className="text-sm text-[#3d5a4a] leading-relaxed mb-3">
-              বাংলাদেশের কৃষি রাসায়নিক নিয়ন্ত্রণের সমন্বিত গাইড — MoA রোটেশন প্ল্যানার, ফিল্ড ডোজ ক্যালকুলেটর,
-              সেফটি চেকলিস্ট, এবং অফলাইন ফিল্ড ম্যানুয়াল সহ। বালাইনাশক শনাক্তকরণ ও সঠিক ব্যবহারের জন্য এই অ্যাপটি একসাথে ব্যবহার করুন।
-            </p>
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              <span className="text-[10px] bg-[#e6f4ed] text-[#006a4e] px-2 py-0.5 rounded-full font-medium">MoA রোটেশন</span>
-              <span className="text-[10px] bg-[#e6f4ed] text-[#006a4e] px-2 py-0.5 rounded-full font-medium">ডোজ ক্যালকুলেটর</span>
-              <span className="text-[10px] bg-[#e6f4ed] text-[#006a4e] px-2 py-0.5 rounded-full font-medium">সেফটি চেকলিস্ট</span>
-              <span className="text-[10px] bg-[#e6f4ed] text-[#006a4e] px-2 py-0.5 rounded-full font-medium">অফলাইন ম্যানুয়াল</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <a
-                href="https://agrichem-guide.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#006a4e] hover:bg-[#004d38] text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-              >
-                <ExternalLink className="w-4 h-4" />
-                AgriChem Guide খুলুন
-              </a>
-              <a
-                href="https://agrichem-guide.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[#006a4e] text-[#006a4e] hover:bg-[#e6f4ed] px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-              >
-                বিস্তারিত জানুন
-              </a>
-            </div>
-          </div>
+          <span className="text-xs text-[#5a7568] whitespace-nowrap">৭টি নির্বাচিত রিসোর্স</span>
         </div>
-      </Card>
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {[
+            {
+              title: "AgriChem Guide",
+              category: "কৃষি রাসায়নিক ও নিরাপদ ব্যবহার",
+              description: "৫,০৫২+ বালাইনাশক তথ্য, MoA রোটেশন, ডোজ ক্যালকুলেটর ও সেফটি চেকলিস্ট।",
+              href: "https://agrichem-guide.vercel.app/?from=share#more",
+              image: "https://agrichem-guide.vercel.app/og-image.png?v=20261223",
+              alt: "AgriChem Guide preview",
+            },
+            {
+              title: "উদ্ভিদ রোগনির্ণয় ফিল্ড গাইড",
+              category: "মাঠ পর্যায়ে রোগ শনাক্তকরণ",
+              description: "লক্ষণ পর্যবেক্ষণ ও ধাপে ধাপে ফসলের রোগ নির্ণয়ের ব্যবহারিক ফিল্ড গাইড।",
+              href: "https://moniruzjaman.github.io/diagnostic-field-guide/",
+              image: "https://moniruzjaman.github.io/diagnostic-field-guide/og-image.jpg?v=5",
+              alt: "Plant diagnosis field guide preview",
+            },
+            {
+              title: "Agri Wisdom — গেম হাব",
+              category: "খেলতে খেলতে কৃষি শেখা",
+              description: "কৃষি সিমুলেশন, রোগ শনাক্তকরণ ও ইন্টারঅ্যাকটিভ কুইজের মাধ্যমে শেখা।",
+              href: "https://moniruzjaman.github.io/diagnosis_game/games",
+              image: "https://diagnosis-game.vercel.app/og/og-hub-v9.jpg",
+              alt: "Agri Wisdom game hub preview",
+            },
+            {
+              title: "সার সুপারিশমালা হ্যান্ডবই ২০২৪",
+              category: "BARC প্রকাশিত রেফারেন্স",
+              description: "BARC-এর সার সুপারিশমালা—ডিজিটাল ই-বুক, পাঠ ও অডিও-সহায়ক অভিজ্ঞতা।",
+              href: "https://moniruzjaman.github.io/frg-2024-ebook/",
+              image: "https://moniruzjaman.github.io/frg-2024-ebook/og-image.jpg?v=4",
+              alt: "BARC fertilizer recommendation handbook 2024 preview",
+            },
+            {
+              title: "নার্সারি আইন, ২০০৮",
+              category: "নার্সারি ব্যবস্থাপনা ও আইন",
+              description: "নার্সারি আইন, ২০০৮-এর ডিজিটাল পাঠযোগ্য সংস্করণ ও সহায়ক রেফারেন্স।",
+              href: "https://moniruzjaman.github.io/nursery-guidelines-2008/",
+              image: "https://moniruzjaman.github.io/nursery-guidelines-2008/og-image.jpg",
+              alt: "Nursery Act 2008 ebook preview",
+            },
+            {
+              title: "CABI Smart Crop Diagnosis",
+              category: "আন্তর্জাতিক রোগনির্ণয় জ্ঞান",
+              description: "CABI-ভিত্তিক ফসলের রোগ ও সমস্যার শনাক্তকরণে সহায়ক ডিজিটাল টুল।",
+              href: "https://cabi-diagnosis.vercel.app/",
+              image: "https://cabi-diagnosis.vercel.app/og-share.png",
+              alt: "CABI Smart Crop Diagnosis preview",
+            },
+            {
+              title: "Author Portfolio",
+              category: "প্রকল্প, প্রকাশনা ও ডিজিটাল উদ্যোগ",
+              description: "কৃষি সম্প্রসারণ, ডিজিটাল কৃষি টুল, প্রশিক্ষণ ও প্রকাশিত কাজের পরিচিতি।",
+              href: "https://moniruzjaman.github.io/portfolio/",
+              image: "https://avatars.githubusercontent.com/u/55505837?v=4",
+              alt: "Portfolio author profile",
+            },
+          ].map((item) => (
+            <a
+              key={item.title}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group overflow-hidden rounded-xl border border-[#c8e6d5] bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#006a4e] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006a4e]"
+            >
+              <div className="aspect-[16/9] overflow-hidden bg-[#e6f4ed]">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-4">
+                <p className="mb-1 text-[10px] font-semibold tracking-wide text-[#c7912c]">{item.category}</p>
+                <h4 className="font-serif-bn text-base font-bold text-[#004d38] group-hover:text-[#f42a41]">{item.title}</h4>
+                <p className="mt-1.5 min-h-[3.5rem] text-xs leading-6 text-[#3d5a4a]">{item.description}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#006a4e]">
+                  রিসোর্স খুলুন <ExternalLink className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* Quick stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -999,16 +1050,11 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
           <h4 className="font-serif-bn font-bold text-[#004d38] mb-1">অফলাইন AI সহায়ক</h4>
           <p className="text-sm text-[#3d5a4a]">আইনের ৩৬ ধারার উপর ভিত্তি করে স্মার্ট উত্তর — সম্পূর্ণ অফলাইনে।</p>
         </Card>
-        <a
-          href="https://agrichem-guide.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
+        <a href="#learning-library" className="block">
           <Card className="p-5 border-2 border-[#f42a41] hover:shadow-lg transition-all h-full cursor-pointer">
-            <img src="/agrichem-128.png" alt="AgriChem" className="w-7 h-7 mb-2 rounded-lg" />
-            <h4 className="font-serif-bn font-bold text-[#004d38] mb-1">AgriChem Guide</h4>
-            <p className="text-sm text-[#3d5a4a]">MoA রোটেশন, ডোজ ক্যালকুলেটর, সেফটি চেকলিস্ট — কৃষি রাসায়নিক ডেটাবেস।</p>
+            <ExternalLink className="w-7 h-7 text-[#f42a41] mb-2" />
+            <h4 className="font-serif-bn font-bold text-[#004d38] mb-1">কৃষি জ্ঞানভান্ডার</h4>
+            <p className="text-sm text-[#3d5a4a]">রোগ নির্ণয়, নিরাপদ ব্যবহার, কৃষি আইন, প্রশিক্ষণ ও ই-বুক—সব সহযোগী রিসোর্স দেখুন।</p>
           </Card>
         </a>
       </div>
