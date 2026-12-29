@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#062c22"/><stop offset=".58" stop-color="#0b6848"/><stop offset="1" stop-color="#173f32"/></linearGradient><radialGradient id="glow"><stop stop-color="#f0c66b" stop-opacity=".34"/><stop offset="1" stop-color="#f0c66b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="940" cy="310" r="360" fill="url(#glow)"/>
+<path d="M760 630 C810 430 900 220 1090 65" fill="none" stroke="#b8df8a" stroke-width="15" stroke-linecap="round"/>
+<path d="M850 430 C690 390 670 275 750 205 C850 210 910 315 850 430Z" fill="#9acb65"/><path d="M925 300 C900 165 990 75 1100 75 C1150 190 1050 280 925 300Z" fill="#d2df8b"/><path d="M845 455 C980 360 1090 380 1140 475 C1050 560 940 535 845 455Z" fill="#4aa46a"/>
+<rect x="60" y="56" width="1080" height="518" rx="32" fill="none" stroke="#f5f0d9" stroke-opacity=".35" stroke-width="2"/>
+<rect x="90" y="88" width="275" height="46" rx="22" fill="#e8c56e"/><text x="227" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#193b2e">BANGLADESH · LAW 2018</text>
+<text x="92" y="235" font-family="Noto Sans Bengali, sans-serif" font-size="66" font-weight="800" fill="#fff9e9">বালাইনাশক আইন, ২০১৮</text>
+<text x="94" y="300" font-family="Noto Sans Bengali, sans-serif" font-size="36" font-weight="700" fill="#f2d78f">আইন জানুন · নিরাপদ ব্যবহার নিশ্চিত করুন</text>
+<text x="94" y="365" font-family="Noto Sans Bengali, sans-serif" font-size="25" fill="#e5f1df">৩৬টি ধারা  ·  প্রশিক্ষণ স্লাইড  ·  খুচরা বিক্রেতার ফিল্ড গাইড</text>
+<g transform="translate(95 430)"><rect width="250" height="64" rx="18" fill="#fff9e9"/><text x="125" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#15543a">ACT &amp; COMPLIANCE</text></g>
+<text x="95" y="545" font-family="Arial,sans-serif" font-size="18" letter-spacing="1.5" fill="#cde3c8">LEARN THE LAW. PROTECT PEOPLE, CROPS &amp; THE ENVIRONMENT.</text>
+</svg>
