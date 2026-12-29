@@ -897,6 +897,8 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
             { title: "নার্সারি আইন, ২০০৮", href: "https://moniruzjaman.github.io/nursery-guidelines-2008/", image: "https://moniruzjaman.github.io/nursery-guidelines-2008/og-image.jpg" },
             { title: "CABI Smart Crop Diagnosis", href: "https://cabi-diagnosis.vercel.app/", image: "https://cabi-diagnosis.vercel.app/og-share.png" },
             { title: "Author Portfolio", href: "https://moniruzjaman.github.io/portfolio/", image: "https://moniruzjaman.github.io/portfolio/portrait.jpg" },
+            { title: "Biopesticide Transition", href: "https://moniruzjaman.github.io/biopesticide-policy/", image: "https://moniruzjaman.github.io/biopesticide-policy/og-image.svg" },
+            { title: "Soil Management Portal", href: "https://soil-media-portal.mithun-hstu.workers.dev/", image: "https://soil-media-portal.mithun-hstu.workers.dev/og-image.svg" },
           ].map((item) => (
             <a
               key={item.title}
