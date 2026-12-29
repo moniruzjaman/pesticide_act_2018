@@ -28,7 +28,7 @@ const inter = Inter({
 // After deploying, set NEXT_PUBLIC_SITE_URL env var in Vercel project settings.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pesticideact2018.vercel.app";
 // OG image: use GitHub raw URL so it's always publicly accessible even before deployment
-const OG_IMAGE_URL = process.env.NEXT_PUBLIC_OG_IMAGE_URL || `${SITE_URL}/og-image.svg`;
+const OG_IMAGE_URL = process.env.NEXT_PUBLIC_OG_IMAGE_URL || `${SITE_URL}/og-image.png`;
 const SITE_TITLE = "বালাইনাশক আইন, ২০১৮ — সমন্বিত ফিল্ড গাইড";
 const SITE_DESC =
   "খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড ও আইনগত নির্দেশিকা — ৩৬টি ধারার ইন্টারঅ্যাকটিভ আইনি রেফারেন্স, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক।";
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "বালাইনাশক আইন, ২০১৮ — সমন্বিত ফিল্ড গাইড",
-        type: "image/svg+xml",
+        type: "image/png",
       },
     ],
   },
