@@ -1,16 +1,18 @@
 // Service Worker — Pesticide Act 2018 PWA
 // Caches app shell + assets for offline use
 
-const CACHE_NAME = "pesticide-act-v2";
+const CACHE_NAME = "pesticide-act-v3";
 const PRECACHE_URLS = [
   "/",
   "/manifest.json",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/apple-touch-icon.png",
-  "/favicon-32.png",
-  "/favicon-16.png",
-  "/og-image.png",
+  "/icon-192.png?v=2",
+  "/icon-512.png?v=2",
+  "/icon-192-maskable.png?v=2",
+  "/icon-512-maskable.png?v=2",
+  "/apple-touch-icon.png?v=2",
+  "/favicon-32.png?v=2",
+  "/favicon-16.png?v=2",
+  "/og-image.png?v=2",
   "/assets/sections.json",
   "/assets/keys.json",
   "/assets/pesticide-act-2018.html",
