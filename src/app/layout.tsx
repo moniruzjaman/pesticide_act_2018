@@ -26,9 +26,12 @@ const inter = Inter({
 // When deployed on Vercel, window.location.origin is used for share URLs (see page.tsx).
 // For OG meta tags (server-side), use NEXT_PUBLIC_SITE_URL or default to Vercel pattern.
 // After deploying, set NEXT_PUBLIC_SITE_URL env var in Vercel project settings.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pesticideact2018-krishi-ai-team.vercel.app";
-// OG image: use GitHub raw URL so it's always publicly accessible even before deployment
-const OG_IMAGE_URL = process.env.NEXT_PUBLIC_OG_IMAGE_URL || `${SITE_URL}/og-image.png`;
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pesticideact2018.vercel.app";
+// OG image: absolute URL on the public production domain (the team-scoped *.vercel.app alias sits behind
+// Vercel Authentication, which social crawlers cannot pass). The ?v= cache-buster makes crawlers fetch the
+// current artwork instead of a previously cached copy — bump it whenever og-image.png changes.
+const OG_IMAGE_VERSION = "2";
+const OG_IMAGE_URL = process.env.NEXT_PUBLIC_OG_IMAGE_URL || `${SITE_URL}/og-image.png?v=${OG_IMAGE_VERSION}`;
 const SITE_TITLE = "বালাইনাশক আইন, ২০১৮ — সমন্বিত ফিল্ড গাইড";
 const SITE_DESC =
   "খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড ও আইনগত নির্দেশিকা — ৩৬টি ধারার ইন্টারঅ্যাকটিভ আইনি রেফারেন্স, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক।";
