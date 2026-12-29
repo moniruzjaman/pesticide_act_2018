@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/hooks/use-toast";
+import { LearningScene, type LearningSceneKind } from "@/components/learning-scene";
 import {
   BookOpen,
   Presentation,
@@ -825,37 +826,50 @@ function TabButton({ id, active, onClick, children, full }: {
 function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) => void; onChapterClick: (slideNum: number) => void }) {
   return (
     <div className="space-y-6">
-      {/* Hero */}
-      <Card className="bg-gradient-to-br from-[#006a4e] to-[#004d38] text-[#f7fdf9] border-none p-6 md:p-10">
-        <Badge className="bg-[#f42a41] text-white hover:bg-[#f42a41] mb-3">খুচরা বিক্রেতার ফিল্ড গাইড</Badge>
-        <h2 className="font-serif-bn text-3xl md:text-5xl font-bold leading-tight mb-3">
-          বালাইনাশক আইন, ২০১৮
-        </h2>
-        <p className="font-serif-bn text-xl md:text-2xl text-[#ff6b7a] mb-4">
-          সমন্বিত ফিল্ড গাইড ও আইনগত নির্দেশিকা
-        </p>
-        <p className="text-[#f7fdf9]/85 max-w-3xl text-sm md:text-base leading-relaxed mb-6">
-          ভেজাল বালাইনাশক শনাক্তকরণ, আইনি বিধান, এবং নৈতিক ব্যবসায়িক অনুশীলন —
-          ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ৩৬টি ধারার ইন্টারঅ্যাকটিভ আইনি রেফারেন্স, এবং অফলাইন AI
-          সহায়ক সমন্বিত ওয়েব অ্যাপ্লিকেশন।
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="outline" className="bg-white/10 text-white border-white/30">৪৭ স্লাইড</Badge>
-          <Badge variant="outline" className="bg-white/10 text-white border-white/30">৭ অধ্যায়</Badge>
-          <Badge variant="outline" className="bg-white/10 text-white border-white/30">৩৬ ধারা</Badge>
-          <Badge variant="outline" className="bg-white/10 text-white border-white/30">অফলাইন AI সহ</Badge>
+      {/* Immersive, content-led opening scene */}
+      <Card className="learning-hero relative overflow-hidden border-0 bg-[#073d30] p-0 text-white shadow-2xl">
+        <div className="grid lg:grid-cols-[1.02fr_0.98fr] min-h-[390px]">
+          <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:pr-2">
+            <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-emerald-50 backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-[#ff5368] shadow-[0_0_12px_#ff5368]" />
+              কৃষি · আইন · নিরাপত্তা
+            </div>
+            <p className="mb-2 text-sm font-semibold tracking-wide text-[#f5d98b]">বাংলাদেশের কৃষি ও জনস্বার্থে</p>
+            <h2 className="font-serif-bn mb-3 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
+              বালাইনাশক আইন, ২০১৮
+            </h2>
+            <p className="font-serif-bn mb-4 text-lg text-[#ff9aa5] sm:text-xl md:text-2xl">
+              নিরাপদ কৃষি, সঠিক ব্যবসা, আইনের সুরক্ষা
+            </p>
+            <p className="mb-6 max-w-xl text-sm leading-7 text-emerald-50/85 md:text-base">
+              মাঠ থেকে বাজার—নিবন্ধিত পণ্য, সঠিক লেবেল, দায়িত্বশীল বিক্রয় ও পরিবেশ সুরক্ষার
+              নিয়মগুলো জানুন। মূল আইনের ৩৬টি ধারা এবং প্রশিক্ষণ উপকরণ এক জায়গায়।
+            </p>
+            <div className="mb-6 flex flex-wrap gap-2">
+              <Badge variant="outline" className="border-white/25 bg-white/10 text-white">৩৬টি ধারা</Badge>
+              <Badge variant="outline" className="border-white/25 bg-white/10 text-white">৭ অধ্যায়</Badge>
+              <Badge variant="outline" className="border-white/25 bg-white/10 text-white">১৫০টি প্রশিক্ষণ স্লাইড</Badge>
+              <Badge variant="outline" className="border-white/25 bg-white/10 text-white">অফলাইন-সক্ষম</Badge>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button onClick={() => onNavigate("act")} className="bg-[#f42a41] text-white hover:bg-[#c41e2e]">
+                <BookOpen className="mr-2 h-4 w-4" /> আইন পড়ুন
+              </Button>
+              <Button onClick={() => onNavigate("slides")} variant="outline" className="border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                <Presentation className="mr-2 h-4 w-4" /> দৃশ্যভিত্তিক প্রশিক্ষণ
+              </Button>
+            </div>
+          </div>
+          <div className="relative min-h-[230px] lg:min-h-full">
+            <LearningScene scene="hero" className="absolute inset-0 h-full w-full" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073d30]/55 via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#073d30]/30" />
+            <div className="absolute bottom-4 right-4 rounded-xl border border-white/20 bg-[#062f26]/75 px-4 py-2 text-right shadow-lg backdrop-blur">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-100/70">Field to future</p>
+              <p className="font-serif-bn text-sm font-bold text-white">সচেতন বিক্রেতা · সুরক্ষিত কৃষক</p>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3 mt-6">
-          <Button onClick={() => onNavigate("act")} className="bg-[#f42a41] hover:bg-[#c41e2e] text-white">
-            <BookOpen className="w-4 h-4 mr-2" /> আইন পড়ুন
-          </Button>
-          <Button onClick={() => onNavigate("slides")} variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20 hover:text-white">
-            <Presentation className="w-4 h-4 mr-2" /> স্লাইড দেখুন
-          </Button>
-          <Button onClick={() => onNavigate("ai")} variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20 hover:text-white">
-            <Sparkles className="w-4 h-4 mr-2" /> AI সহায়ক
-          </Button>
-        </div>
+        <div className="hero-bottomline h-1.5 w-full" />
       </Card>
 
       {/* AgriChem Guide — featured companion app */}
@@ -932,8 +946,9 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
           <ListTree className="w-5 h-5 text-[#f42a41]" /> সাতটি অধ্যায় — ক্লিক করে স্লাইড খুলুন
         </h3>
         <div className="grid md:grid-cols-2 gap-3">
-          {CHAPTERS.map((c) => {
-            const thumbPadded = String(c.thumbSlide).padStart(2, "0");
+          {CHAPTERS.map((c, index) => {
+            // Chapter numbers are Bengali numerals, so use the stable chapter order.
+            const scene: LearningSceneKind = (["counterfeit", "lab", "law", "field-check", "ecosystem", "inspection", "retailer"] as LearningSceneKind[])[index] ?? "hero";
             return (
               <button
                 key={c.num}
@@ -941,18 +956,9 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
                 className="text-left p-0 rounded-xl overflow-hidden border border-[#c8e6d5] hover:border-[#f42a41] hover:shadow-lg transition-all bg-white group cursor-pointer"
               >
                 <div className="flex gap-0">
-                  {/* Pictorial slide thumbnail — more visual, 56 slides */}
-                  <div className="w-28 h-full flex-shrink-0 bg-[#006a4e] relative overflow-hidden">
-                    <img
-                      src={`/decks/pictorial/slide-${thumbPadded}.webp`}
-                      alt={`${c.title} প্রিভিউ`}
-                      className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#006a4e]/80 to-transparent" />
-                    <div className="absolute top-1 left-1 bg-[#006a4e] text-white text-[10px] px-1.5 py-0.5 rounded font-num font-bold">
-                      {c.num}
-                    </div>
+                  {/* Chapter-specific illustrated scene */}
+                  <div className="w-32 sm:w-40 min-h-[150px] flex-shrink-0">
+                    <LearningScene scene={scene} compact className="h-full min-h-[150px]" />
                   </div>
                   {/* Content */}
                   <div className="flex-1 p-3 min-w-0">
