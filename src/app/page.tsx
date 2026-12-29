@@ -886,7 +886,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
             <h3 className="font-serif-bn text-xl md:text-2xl font-bold text-[#004d38]">কৃষি জ্ঞান ও নিরাপত্তার সহযোগী রিসোর্স</h3>
             <p className="text-sm text-[#3d5a4a] mt-1">প্রতিটি প্রকল্পের নিজস্ব Open Graph প্রচ্ছদে ট্যাপ করে সরাসরি খুলুন।</p>
           </div>
-          <a href="https://moniruzjaman.github.io/portfolio/" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#006a4e] hover:underline">লেখক ও সব প্রকল্প ↗</a>
+          <a href="https://moniruzjaman.github.io/portfolio/" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#006a4e] hover:underline">উদ্ভাবক ও সহযোগী অ্যাপ ↗</a>
         </div>
         <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
           {[
