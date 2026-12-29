@@ -32,7 +32,8 @@ export function LearningScene({
   compact?: boolean;
   className?: string;
 }) {
-  const copy = SCENE_COPY[scene];
+  // Keep the illustration render-safe if a future caller passes an unknown scene key.
+  const copy = SCENE_COPY[scene] ?? SCENE_COPY.hero;
   const style: CSSProperties = compact ? { minHeight: 150 } : { minHeight: 250 };
   return (
     <div className={`learning-scene ${className}`} style={style} role="img" aria-label={`${copy.eyebrow}: ${copy.title}`}>
