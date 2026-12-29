@@ -946,8 +946,9 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
           <ListTree className="w-5 h-5 text-[#f42a41]" /> সাতটি অধ্যায় — ক্লিক করে স্লাইড খুলুন
         </h3>
         <div className="grid md:grid-cols-2 gap-3">
-          {CHAPTERS.map((c) => {
-            const scene: LearningSceneKind = ["counterfeit", "lab", "law", "field-check", "ecosystem", "inspection", "retailer"][Number(c.num) - 1];
+          {CHAPTERS.map((c, index) => {
+            // Chapter numbers are Bengali numerals, so use the stable chapter order.
+            const scene: LearningSceneKind = (["counterfeit", "lab", "law", "field-check", "ecosystem", "inspection", "retailer"] as LearningSceneKind[])[index] ?? "hero";
             return (
               <button
                 key={c.num}
