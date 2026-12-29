@@ -594,7 +594,7 @@ export default function Home() {
                 {/* 1200x630 aspect ratio preview */}
                 <div className="relative w-full" style={{ aspectRatio: "1200/630" }}>
                   <img
-                    src="/og-image.png"
+                    src="/og-image.png?v=2"
                     alt="শেয়ার প্রিভিউ"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
