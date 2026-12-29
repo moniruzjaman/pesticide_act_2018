@@ -13,25 +13,25 @@
   "categories": ["education", "productivity", "reference"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-192-maskable.png",
+      "src": "/icon-192-maskable.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512-maskable.png",
+      "src": "/icon-512-maskable.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -43,21 +43,21 @@
       "short_name": "আইন",
       "description": "৩৬টি ধারার ইন্টারঅ্যাকটিভ রেফারেন্স",
       "url": "/?tab=act",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png?v=2", "sizes": "192x192" }]
     },
     {
       "name": "স্লাইড দেখুন",
       "short_name": "স্লাইড",
       "description": "৪৭টি স্লাইডের প্রশিক্ষণ ডেক",
       "url": "/?tab=slides",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png?v=2", "sizes": "192x192" }]
     },
     {
       "name": "AI সহায়ক",
       "short_name": "AI",
       "description": "আইনের উপর ভিত্তি করে প্রশ্নোত্তর",
       "url": "/?tab=ai",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png?v=2", "sizes": "192x192" }]
     }
   ]
 }
