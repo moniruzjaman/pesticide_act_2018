@@ -163,8 +163,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               if ('serviceWorker' in navigator) {
+                // Existing installed users: reload once when a new worker takes control,
+                // so the updated Home announcement and learning route appear immediately.
+                if (navigator.serviceWorker.controller) {
+                  navigator.serviceWorker.addEventListener('controllerchange', function() {
+                    window.location.reload();
+                  }, { once: true });
+                }
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').then(function(reg) {
+                    reg.update().catch(function() {});
                     console.log('[PWA] SW registered:', reg.scope);
                   }).catch(function(err) {
                     console.warn('[PWA] SW registration failed:', err);
