@@ -30,11 +30,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pesticideact2018.v
 // OG image: absolute URL on the public production domain (the team-scoped *.vercel.app alias sits behind
 // Vercel Authentication, which social crawlers cannot pass). The ?v= cache-buster makes crawlers fetch the
 // current artwork instead of a previously cached copy — bump it whenever og-image.png changes.
-const OG_IMAGE_VERSION = "3";
+const OG_IMAGE_VERSION = "4";
 const OG_IMAGE_URL = process.env.NEXT_PUBLIC_OG_IMAGE_URL || `${SITE_URL}/og-image.png?v=${OG_IMAGE_VERSION}`;
-const SITE_TITLE = "বালাইনাশক আইন, ২০১৮ — সমন্বিত ফিল্ড গাইড";
+const SITE_TITLE = "বালাইনাশক আইন, ২০১৮ — স্বাধীন ফিল্ড গাইড ও শেখার কেন্দ্র";
 const SITE_DESC =
-  "খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড ও আইনগত নির্দেশিকা — ৩৬টি ধারার ইন্টারঅ্যাকটিভ আইনি রেফারেন্স, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক।";
+  "ডিলার, কৃষক, সম্প্রসারণকর্মী ও শিক্ষার্থীদের জন্য স্বাধীন শিক্ষামূলক ফিল্ড গাইড—আইন, লেবেল যাচাই, নিরাপদ ব্যবহার, ১০টি শেখার বিষয় এবং হাতে-কলমে ডিলার-শপ সিমুলেটর।";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
         secureUrl: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "বালাইনাশক আইন, ২০১৮ — সমন্বিত ফিল্ড গাইড",
+        alt: "বালাইনাশক আইন, ২০১৮ — স্বাধীন ফিল্ড গাইড ও শেখার কেন্দ্র",
         type: "image/png",
       },
     ],
