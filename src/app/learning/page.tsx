@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, BookOpen, CheckCircle2, ChevronRight, GraduationCap,
-  Headphones, Leaf, RotateCcw, ShieldCheck, Sprout, Store, Users,
+  Leaf, RotateCcw, ShieldCheck, Sprout, Store, Users,
   Volume2, VolumeX,
 } from "lucide-react";
 
