@@ -1066,14 +1066,18 @@ function SlidesTab({ onDownload, jumpTo, onJumpConsumed }: { onDownload: (url: s
 
   // Handle jump-to from chapter click — switches to khuchra deck + sets slide
   useEffect(() => {
-    if (jumpTo && jumpTo > 0) {
+    if (!jumpTo || jumpTo <= 0) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
       // Ensure khuchra deck is selected (chapter slides map to khuchra)
       setDeckId("khuchra");
       setIdx(jumpTo);
       setPlaying(false);
       setProgress(0);
       onJumpConsumed?.();
-    }
+    });
+    return () => { cancelled = true; };
   }, [jumpTo]);
 
   // Keyboard navigation
