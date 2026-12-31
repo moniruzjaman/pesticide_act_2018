@@ -74,7 +74,8 @@ export default function LearningHubPage() {
   const [pathway, setPathway] = useState<PathwayId>("dealer");
   const [completed, setCompleted] = useState<string[]>([]);
   const [activeModule, setActiveModule] = useState<string | null>(null);
-  const [scenarioAnswer, setScenarioAnswer] = useState<string | null>(null);\n  const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
+  const [scenarioAnswer, setScenarioAnswer] = useState<string | null>(null);
+  const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
   const [audioOn, setAudioOn] = useState(false);
 
   useEffect(() => {
