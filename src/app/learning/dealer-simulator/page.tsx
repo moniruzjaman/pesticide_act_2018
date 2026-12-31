@@ -1,50 +1,125 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowLeft, CheckCircle2, ClipboardList, PackageCheck, ShieldCheck, Store } from "lucide-react";
+import {
+  ArrowLeft, BookOpen, CheckCircle2, ClipboardCheck, ClipboardList,
+  FileText, Leaf, Package, PackageCheck, RotateCcw, ShieldCheck,
+  ShoppingBag, Store, UserRound, Warehouse, AlertTriangle, Eye,
+  ChevronRight, ScanSearch, BadgeCheck,
+} from "lucide-react";
 
 type Choice = { id: string; label: string; correct: boolean; feedback: string };
+type Stage = { title: string; short: string; intro: string; scene: string; task: string; choices: Choice[] };
+
 const stock = [
-  { name: "নমুনা পণ্য A", batch: "DEMO-A01", expiry: "2027-03-31", status: "sealed" },
-  { name: "নমুনা পণ্য B", batch: "DEMO-B02", expiry: "2026-11-30", status: "expired" },
-  { name: "নমুনা পণ্য C", batch: "DEMO-C03", expiry: "2027-08-15", status: "damaged" },
+  { name: "নমুনা পণ্য A", batch: "DEMO-A01", expiry: "2027-03-31", status: "sealed", note: "সিল অক্ষত · লেবেল পাঠযোগ্য" },
+  { name: "নমুনা পণ্য B", batch: "DEMO-B02", expiry: "2026-11-30", status: "expired", note: "নমুনা মেয়াদ অতিক্রান্ত" },
+  { name: "নমুনা পণ্য C", batch: "DEMO-C03", expiry: "2027-08-15", status: "damaged", note: "প্যাকেট ক্ষতিগ্রস্ত · বিক্রয় স্থগিত" },
 ] as const;
 
-const stages = [
-  { title: "১. লেবেল যাচাই", intro: "একজন কৃষক ধানের জমির জন্য একটি পণ্য জানতে চাইলেন। প্যাকেটে ফসল, লক্ষ্যবস্তু ও সতর্কতার তথ্য আছে কি না—আগে কী করবেন?", choices: [
-    { id: "read", label: "মূল প্যাকেটের সম্পূর্ণ অনুমোদিত লেবেল পড়ব; ফসল, লক্ষ্যবস্তু, নিবন্ধন ও সতর্কতা মিলিয়ে দেখব।", correct: true, feedback: "সঠিক। পণ্যের নাম বা পরিচিতি নয়—লেবেলে অনুমোদিত ব্যবহার ও সতর্কতা যাচাইয়ের ভিত্তিতেই আলোচনা করতে হবে।" },
-    { id: "brand", label: "পরিচিত ব্র্যান্ড হলে লেবেল না পড়েই বলব।", correct: false, feedback: "ব্র্যান্ড পরিচিত হলেও প্রতিটি পণ্যের অনুমোদিত ফসল, লক্ষ্যবস্তু ও সতর্কতা আলাদা হতে পারে।" },
+const stages: Stage[] = [
+  { title: "লেবেল যাচাই", short: "লেবেল", scene: "একজন কৃষক ধানের জমির জন্য একটি পণ্য জানতে চাইলেন। কাউন্টারে একটি সিল করা নমুনা প্যাকেট রাখা আছে।", intro: "প্যাকেটের ফসল, লক্ষ্যবস্তু, নিবন্ধন ও সতর্কতার তথ্য যাচাই না করে সিদ্ধান্ত নেবেন না।", task: "প্যাকেটটি পরীক্ষা করুন। কোন পদক্ষেপটি আগে নেওয়া উচিত?", choices: [
+    { id: "read", label: "মূল প্যাকেটের সম্পূর্ণ অনুমোদিত লেবেল পড়ব; ফসল, লক্ষ্যবস্তু, নিবন্ধন ও সতর্কতা মিলিয়ে দেখব।", correct: true, feedback: "সঠিক। পণ্যের পরিচিতি নয়—লেবেলে অনুমোদিত ব্যবহার ও সতর্কতা যাচাইয়ের ভিত্তিতেই আলোচনা করতে হবে।" },
+    { id: "brand", label: "পরিচিত ব্র্যান্ড হলে লেবেল না পড়েই বলব।", correct: false, feedback: "ব্র্যান্ড পরিচিত হলেও প্রতিটি পণ্যের অনুমোদিত ব্যবহার ও সতর্কতা আলাদা হতে পারে।" },
     { id: "guess", label: "অন্য ফসলে ব্যবহারের অভিজ্ঞতা থেকে অনুমান করব।", correct: false, feedback: "এক ফসলের ব্যবহার অন্য ফসলে প্রযোজ্য ধরে নেওয়া নিরাপদ নয়।" },
   ]},
-  { title: "২. মজুত ও মেয়াদ", intro: "স্টক রেজিস্টারে একটি মেয়াদোত্তীর্ণ ও একটি ক্ষতিগ্রস্ত প্যাকেট পাওয়া গেল। আপনার করণীয় কী?", choices: [
-    { id: "isolate", label: "দুটিকে বিক্রয়যোগ্য মজুত থেকে আলাদা করে চিহ্নিত করব এবং প্রযোজ্য কর্তৃপক্ষ/সরবরাহকারীর নির্দেশনা নেব।", correct: true, feedback: "সঠিক। সন্দেহজনক, ক্ষতিগ্রস্ত বা মেয়াদোত্তীর্ণ পণ্য বিক্রির জন্য রাখা উচিত নয়; নিরাপদ ব্যবস্থাপনার নির্দেশনা যাচাই করুন।" },
+  { title: "মজুত ও মেয়াদ", short: "মজুত", scene: "দোকানের তাক পরিদর্শনে তিনটি নমুনা প্যাকেট দেখা গেল। একটি অক্ষত, একটি মেয়াদোত্তীর্ণ এবং একটি ক্ষতিগ্রস্ত।", intro: "প্রতিটি প্যাকেটের অবস্থা, ব্যাচ ও মেয়াদ আলাদাভাবে যাচাই করুন।", task: "মেয়াদোত্তীর্ণ ও ক্ষতিগ্রস্ত প্যাকেটের ক্ষেত্রে কী করবেন?", choices: [
+    { id: "isolate", label: "দুটিকে বিক্রয়যোগ্য মজুত থেকে আলাদা করে চিহ্নিত করব এবং প্রযোজ্য কর্তৃপক্ষ/সরবরাহকারীর নির্দেশনা নেব।", correct: true, feedback: "সঠিক। সন্দেহজনক, ক্ষতিগ্রস্ত বা মেয়াদোত্তীর্ণ পণ্য বিক্রির জন্য রাখা উচিত নয়।" },
     { id: "discount", label: "দ্রুত বিক্রির জন্য ছাড় দেব।", correct: false, feedback: "ছাড় দিয়ে বিক্রি করলে পণ্যের নিরাপত্তা বা মেয়াদের সমস্যা দূর হয় না।" },
     { id: "relabel", label: "নতুন তারিখ লিখে প্যাকেট ঠিক করে দেব।", correct: false, feedback: "লেবেল বা মেয়াদের তথ্য পরিবর্তন করা যাবে না।" },
   ]},
-  { title: "৩. কৃষকের সঙ্গে দায়িত্বশীল যোগাযোগ", intro: "কৃষক একটি পাতার দাগের ছবি দেখিয়ে সঙ্গে সঙ্গে স্প্রে চাইলেন। সবচেয়ে দায়িত্বশীল উত্তর কোনটি?", choices: [
-    { id: "ask", label: "ফসলের পর্যায়, লক্ষণের বিস্তার, সময়, মাঠের অবস্থা ও আগের ব্যবস্থাপনা জেনে প্রয়োজনে সম্প্রসারণ সহায়তায় পাঠাব।", correct: true, feedback: "সঠিক। একটি ছবি বা লক্ষণ দেখে রোগ নিশ্চিত করা যায় না; আগে পর্যবেক্ষণ ও যাচাই জরুরি।" },
-    { id: "sell", label: "সবচেয়ে বেশি বিক্রি হয় এমন পণ্য দেব।", correct: false, feedback: "বিক্রির জনপ্রিয়তা রোগ নির্ণয় বা পণ্য নির্বাচনের বৈজ্ঞানিক ভিত্তি নয়।" },
+  { title: "কৃষকের সঙ্গে দায়িত্বশীল যোগাযোগ", short: "কৃষক", scene: "একজন কৃষক পাতার দাগের ছবি দেখিয়ে দ্রুত স্প্রে করার পরামর্শ চাইছেন।", intro: "একটি ছবি বা একটি লক্ষণ দেখে রোগ নিশ্চিত করা যায় না। আগে প্রেক্ষাপট বুঝুন।", task: "কৃষককে আপনার প্রথম উত্তর কী হবে?", choices: [
+    { id: "ask", label: "ফসলের পর্যায়, লক্ষণের বিস্তার, সময়, মাঠের অবস্থা ও আগের ব্যবস্থাপনা জেনে প্রয়োজনে সম্প্রসারণ সহায়তায় পাঠাব।", correct: true, feedback: "সঠিক। পর্যবেক্ষণ ও যাচাই ছাড়া পণ্য বেছে দেওয়া উচিত নয়।" },
+    { id: "sell", label: "সবচেয়ে বেশি বিক্রি হয় এমন পণ্য দেব।", correct: false, feedback: "জনপ্রিয়তা রোগ নির্ণয় বা পণ্য নির্বাচনের বৈজ্ঞানিক ভিত্তি নয়।" },
     { id: "mix", label: "দুটি পণ্য মিশিয়ে ব্যবহার করতে বলব।", correct: false, feedback: "অনুমোদিত লেবেল ও নির্ভরযোগ্য নির্দেশনা ছাড়া মিশ্রণ পরামর্শ দেওয়া যাবে না।" },
   ]},
-  { title: "৪. নথি ও নৈতিক বিক্রয়", intro: "একটি পণ্যের ব্যাচ নম্বর ও মেয়াদ নথিতে নেই। কীভাবে এগোবেন?", choices: [
-    { id: "record", label: "প্যাকেটের তথ্য যাচাই করে ব্যাচ/লট, মেয়াদ ও সরবরাহের তথ্য নথিভুক্ত করব; অমিল থাকলে বিক্রি স্থগিত রেখে যাচাই করব।", correct: true, feedback: "সঠিক। নির্ভুল নথি অনুসরণযোগ্যতা ও দায়িত্বশীল দোকান ব্যবস্থাপনায় সহায়তা করে।" },
+  { title: "নথি ও নৈতিক বিক্রয়", short: "নথি", scene: "বিক্রয়ের আগে রেজিস্টারে ব্যাচ নম্বর ও মেয়াদের ঘর ফাঁকা দেখা গেল।", intro: "অনুসরণযোগ্যতার জন্য সঠিক নথি জরুরি। অনুমান করে কোনো তথ্য পূরণ করবেন না।", task: "নথি অসম্পূর্ণ থাকলে কীভাবে এগোবেন?", choices: [
+    { id: "record", label: "প্যাকেটের তথ্য যাচাই করে ব্যাচ/লট, মেয়াদ ও সরবরাহের তথ্য নথিভুক্ত করব; অমিল থাকলে বিক্রি স্থগিত রেখে যাচাই করব।", correct: true, feedback: "সঠিক। মূল প্যাকেট ও সরবরাহ নথি মিলিয়ে নির্ভুল তথ্য সংরক্ষণ করুন।" },
     { id: "ignore", label: "নথি ছাড়াই বিক্রি চালিয়ে যাব।", correct: false, feedback: "নথি না থাকলে পরে পণ্যের উৎস বা ব্যাচ শনাক্ত করা কঠিন হয়।" },
-    { id: "invent", label: "অনুমান করে ব্যাচ নম্বর লিখব।", correct: false, feedback: "নথিতে অনুমানভিত্তিক তথ্য যোগ করা যাবে না; মূল প্যাকেট/চালান থেকে যাচাই করুন।" },
+    { id: "invent", label: "অনুমান করে ব্যাচ নম্বর লিখব।", correct: false, feedback: "নথিতে অনুমানভিত্তিক তথ্য যোগ করা যাবে না।" },
   ]},
-] satisfies { title: string; intro: string; choices: Choice[] }[];
+];
+
+const stations = [
+  { icon: ScanSearch, label: "লেবেল ডেস্ক", hint: "প্যাকেট পরীক্ষা" },
+  { icon: Warehouse, label: "স্টক রুম", hint: "মজুত ও মেয়াদ" },
+  { icon: UserRound, label: "কৃষক কাউন্টার", hint: "কথোপকথন" },
+  { icon: ClipboardList, label: "রেকর্ড ডেস্ক", hint: "নথি যাচাই" },
+];
 
 export default function DealerSimulatorPage() {
+  const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const score = useMemo(() => stages.reduce((sum, stage, index) => sum + (stage.choices.find((c) => c.id === answers[index])?.correct ? 1 : 0), 0), [answers]);
-  const finished = Object.keys(answers).length === stages.length;
-  return <main className="min-h-screen bg-[#f7fdf9] text-[#173d30]">
-    <header className="border-b border-[#d5e8dc] bg-white"><div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4"><a href="/learning" className="inline-flex items-center gap-2 text-sm font-semibold text-[#006a4e]"><ArrowLeft className="h-4 w-4" /> শেখার কেন্দ্র</a><span className="text-xs text-[#668074]">স্বাধীন অনুশীলন</span></div></header>
-    <div className="mx-auto max-w-5xl px-4 py-9">
-      <div className="rounded-3xl bg-[#073d30] p-6 text-white sm:p-9"><div className="flex items-center gap-2 text-sm font-semibold text-[#f5d98b]"><Store className="h-5 w-5" /> হাতে-কলমে দোকান ব্যবস্থাপনা</div><h1 className="mt-3 text-3xl font-bold sm:text-4xl">ডিলার-শপ সিমুলেটর</h1><p className="mt-3 max-w-3xl text-sm leading-7 text-white/85">লেবেল যাচাই, মজুত ও মেয়াদ, কৃষকের সঙ্গে যোগাযোগ এবং নৈতিক নথি ব্যবস্থাপনা—চারটি বাস্তবধর্মী পরিস্থিতিতে সিদ্ধান্ত অনুশীলন করুন।</p><p className="mt-4 text-xs leading-6 text-[#f5d98b]">এটি কাল্পনিক নমুনা-ভিত্তিক শেখার অনুশীলন; বাস্তব পণ্যের অনুমোদন, মাত্রা, লাইসেন্স বা সরকারি পরামর্শ নয়।</p></div>
-      <section className="mt-7 rounded-2xl border border-[#d8e8de] bg-white p-5 sm:p-6"><div className="flex items-center gap-2 font-bold text-[#164b38]"><PackageCheck className="h-5 w-5 text-[#006a4e]" /> নমুনা স্টক কার্ড</div><p className="mt-2 text-sm text-[#668074]">নিচের সব পণ্য কাল্পনিক; এগুলো কোনো বাস্তব ব্র্যান্ড বা বাজারজাত পণ্য নয়।</p><div className="mt-4 grid gap-3 sm:grid-cols-3">{stock.map((item) => <article key={item.batch} className="rounded-xl border border-[#d8e8de] bg-[#fbfdfb] p-4"><p className="font-bold">{item.name}</p><p className="mt-1 text-xs text-[#668074]">ব্যাচ: {item.batch}</p><p className="mt-1 text-xs text-[#668074]">নমুনা মেয়াদ: {item.expiry}</p><span className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${item.status === "sealed" ? "bg-[#e7f4eb] text-[#17603d]" : "bg-[#fff0e8] text-[#9a4b25]"}`}>{item.status === "sealed" ? "অক্ষত নমুনা" : item.status === "expired" ? "মেয়াদোত্তীর্ণ নমুনা" : "ক্ষতিগ্রস্ত নমুনা"}</span></article>)}</div><p className="mt-4 text-xs leading-6 text-[#71877c]">মজুত ঘোরানোর নীতি স্থানীয় বিধি, সরবরাহকারীর শর্ত ও পণ্যের লেবেলের সঙ্গে সামঞ্জস্য রেখে নির্ধারণ করুন; এখানে কোনো আইনগত বাধ্যবাধকতা দাবি করা হচ্ছে না।</p></section>
-      <section className="mt-8 space-y-5">{stages.map((stage, index) => { const chosen = stage.choices.find((c) => c.id === answers[index]); return <article key={stage.title} className="rounded-2xl border border-[#d8e8de] bg-white p-5 sm:p-6"><div className="flex items-center gap-2 text-xs font-bold text-[#b08425]"><ClipboardList className="h-4 w-4" /> পরিস্থিতি {index + 1} / {stages.length}</div><h2 className="mt-2 text-xl font-bold text-[#164b38]">{stage.title}</h2><p className="mt-2 text-sm leading-7 text-[#587266]">{stage.intro}</p><div className="mt-4 grid gap-2">{stage.choices.map((choice) => <button key={choice.id} type="button" onClick={() => setAnswers((current) => ({ ...current, [index]: choice.id }))} aria-pressed={answers[index] === choice.id} className={`rounded-xl border p-3 text-left text-sm leading-6 transition ${answers[index] === choice.id ? "border-[#006a4e] bg-[#eaf5ee] ring-2 ring-[#006a4e]/10" : "border-[#d8e8de] hover:bg-[#f5faf6]"}`}>{choice.label}</button>)}</div>{chosen && <div className={`mt-4 rounded-xl p-4 text-sm leading-7 ${chosen.correct ? "bg-[#e8f5ed] text-[#175c3b]" : "bg-[#fff5e8] text-[#79511c]"}`}><strong>{chosen.correct ? "সঠিক সিদ্ধান্ত" : "আরও একবার ভাবুন"}</strong> — {chosen.feedback}</div>}</article>; })}</section>
-      <section className="mt-8 rounded-2xl border border-[#c7dfcf] bg-[#edf6f0] p-5"><div className="flex items-center gap-2 font-bold text-[#164b38]"><CheckCircle2 className="h-5 w-5" /> আপনার অনুশীলনের ফল</div><p className="mt-2 text-2xl font-bold text-[#006a4e]">{finished ? `${score} / ${stages.length}` : `${Object.keys(answers).length} / ${stages.length} সম্পন্ন`}</p><p className="mt-2 text-sm leading-7 text-[#587266]">{finished ? score === stages.length ? "চমৎকার! সব পরিস্থিতিতে দায়িত্বশীল সিদ্ধান্ত বেছে নিয়েছেন।" : "ভুল উত্তরগুলোর ব্যাখ্যা পড়ুন এবং আবার চেষ্টা করুন।" : "সব পরিস্থিতির উত্তর দিলে আপনার অনুশীলনের সারাংশ এখানে দেখা যাবে।"}</p><button type="button" onClick={() => setAnswers({})} className="mt-4 rounded-lg border border-[#a9cbb6] bg-white px-4 py-2 text-sm font-semibold text-[#006a4e]">আবার শুরু করুন</button></section>
-      <footer className="mt-9 border-t border-[#d8e8de] py-5 text-center text-xs leading-6 text-[#71877c]"><ShieldCheck className="mx-auto mb-2 h-5 w-5" />স্বাধীন শিক্ষামূলক অনুশীলন—সরকারি প্রশিক্ষণ, লাইসেন্সিং বা স্বীকৃত সনদ নয়। বাস্তব ব্যবহারে সর্বশেষ অনুমোদিত লেবেল ও সরকারি নির্দেশনা যাচাই করুন।</footer>
+  const [inspected, setInspected] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+  const stage = stages[step];
+  const chosen = stage.choices.find((choice) => choice.id === answers[step]);
+  const score = useMemo(() => stages.reduce((sum, item, index) => sum + (item.choices.find((choice) => choice.id === answers[index])?.correct ? 1 : 0), 0), [answers]);
+  const finished = stages.every((_, index) => Boolean(answers[index]));
+  const goNext = () => { if (step < stages.length - 1) { setStep((value) => value + 1); setInspected(false); } };
+  const restart = () => { setStep(0); setAnswers({}); setInspected(false); setShowGuide(false); };
+
+  return <main className="min-h-screen bg-[#edf3ee] text-[#173d30]">
+    <header className="sticky top-0 z-20 border-b border-[#d4e2d7] bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <a href="/learning" className="inline-flex items-center gap-2 text-sm font-semibold text-[#006a4e]"><ArrowLeft className="h-4 w-4" /> শেখার কেন্দ্র</a>
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#668074]"><span className="h-2 w-2 rounded-full bg-emerald-500" /> প্রশিক্ষণ মোড · কাল্পনিক দোকান</div>
+      </div>
+    </header>
+
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-9">
+      <section className="relative overflow-hidden rounded-[2rem] bg-[#073d30] p-6 text-white shadow-xl sm:p-9">
+        <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full border-[30px] border-white/5" />
+        <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="max-w-2xl"><div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-[#f5d98b]"><Store className="h-4 w-4" /> হাতে-কলমে দোকান পরিচালনা</div><h1 className="mt-4 text-3xl font-black tracking-tight sm:text-5xl">ডিলার-শপ সিমুলেটর</h1><p className="mt-3 max-w-xl text-sm leading-7 text-white/80">শুধু প্রশ্নোত্তর নয়—একটি ভার্চুয়াল দোকানে ঘুরে দেখুন, নমুনা পণ্য পরীক্ষা করুন, কৃষকের সঙ্গে কথা বলুন এবং সিদ্ধান্ত নিন।</p></div>
+          <div className="rounded-2xl border border-white/15 bg-white/10 p-4 md:min-w-48"><p className="text-xs text-white/65">আপনার অগ্রগতি</p><p className="mt-1 text-3xl font-black">{Object.keys(answers).length}<span className="text-base text-white/60"> / 4</span></p><div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-[#f5d98b] transition-all" style={{ width: `${Object.keys(answers).length * 25}%` }} /></div></div>
+        </div>
+      </section>
+
+      <section className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="সিমুলেশন স্টেশন">
+        {stations.map((station, index) => { const Icon = station.icon; return <button key={station.label} type="button" onClick={() => { setStep(index); setInspected(false); }} className={`rounded-2xl border p-3 text-left transition sm:p-4 ${step === index ? "border-[#006a4e] bg-[#dceee2] shadow-sm ring-2 ring-[#006a4e]/10" : "border-[#d7e3d9] bg-white hover:border-[#9bbba6]"}`} aria-current={step === index ? "step" : undefined}><span className="flex items-center justify-between"><Icon className="h-5 w-5 text-[#006a4e]" />{answers[index] && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}</span><span className="mt-3 block text-sm font-bold">{station.label}</span><span className="mt-1 block text-[11px] text-[#708579]">{station.hint}</span></button>; })}
+      </section>
+
+      <section className="mt-5 grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="overflow-hidden rounded-[1.75rem] border border-[#d5e1d7] bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-[#e4ece6] px-5 py-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a17b2c]">Virtual shop floor</p><h2 className="mt-1 text-lg font-extrabold">আপনার দোকান · {stations[step].label}</h2></div><span className="rounded-full bg-[#edf5ef] px-3 py-1 text-xs font-bold text-[#39704f]">লাইভ সিমুলেশন</span></div>
+          <div className="relative min-h-[340px] overflow-hidden bg-[#e9eee8] p-4 sm:p-6">
+            <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#d9e3da] to-transparent" />
+            <div className="relative grid h-full min-h-[300px] grid-cols-12 gap-3">
+              <div className="col-span-8 flex flex-col justify-between">
+                <div className="rounded-xl border border-[#b6c9ba] bg-[#f8fbf8] p-3 shadow-sm">
+                  <div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-black tracking-widest text-[#71877c]">SHELF A · SAMPLE ONLY</span><Package className="h-4 w-4 text-[#39704f]" /></div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {stock.map((item, index) => <button key={item.batch} type="button" onClick={() => setInspected(true)} className={`min-w-0 rounded-lg border p-2 text-center transition hover:-translate-y-0.5 ${item.status === "sealed" ? "border-[#a8c9b2] bg-[#e8f3eb]" : "border-[#e4c9a9] bg-[#fff3e6]"}`}><span className="mx-auto flex h-12 items-center justify-center rounded-md bg-white shadow-inner"><Package className={`h-7 w-7 ${item.status === "sealed" ? "text-[#26734b]" : "text-[#a46a35]"}`} /></span><span className="mt-2 block truncate text-[10px] font-extrabold">{item.name}</span><span className="mt-1 block text-[9px] text-[#71877c]">{item.status === "sealed" ? "SEALED" : item.status === "expired" ? "EXPIRED" : "DAMAGED"}</span></button>)}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-[#c4b18a] bg-[#b98c59] p-3 shadow-md"><div className="flex items-center justify-between text-[#fff9ed]"><span className="text-[10px] font-black tracking-widest">SHOP COUNTER</span><ShoppingBag className="h-5 w-5" /></div><div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f8f2e7] p-3 text-xs font-semibold text-[#6a5035]"><FileText className="h-5 w-5 shrink-0" /> {step === 3 ? "বিক্রয় রেজিস্টার · ব্যাচ ও মেয়াদ যাচাই" : step === 2 ? "কৃষকের প্রশ্ন · পরামর্শের আগে যাচাই" : step === 1 ? "মজুত তালিকা · প্যাকেটের অবস্থা" : "লেবেল ডেস্ক · মূল প্যাকেট পরীক্ষা"}</div></div>
+              </div>
+              <div className="col-span-4 flex flex-col gap-3">
+                <div className="flex-1 rounded-xl border border-[#c4d5c7] bg-[#d6e6d8] p-3 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#39704f] shadow-sm"><UserRound className="h-8 w-8" /></div><p className="mt-2 text-xs font-extrabold text-[#315c42]">{step === 2 ? "কৃষক এসেছেন" : "দোকান কর্মী"}</p><p className="mt-1 text-[10px] leading-4 text-[#54735e]">{step === 2 ? "ধানের পাতায় দাগের ছবি দেখাচ্ছেন" : "নিরাপদ ও দায়িত্বশীল সেবা"}</p><span className="mt-3 inline-flex rounded-full bg-white/75 px-2 py-1 text-[9px] font-bold text-[#39704f]">ROLE PLAY</span></div>
+                <div className="rounded-xl border border-[#d8cda9] bg-[#fff8e8] p-3"><div className="flex items-center gap-2 text-[#8b6828]"><AlertTriangle className="h-4 w-4" /><span className="text-[10px] font-black">SAFETY FIRST</span></div><p className="mt-2 text-[10px] leading-4 text-[#765d30]">লেবেল ছাড়া অনুমান নয়। সন্দেহ হলে রেফার করুন।</p></div>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t from-[#d0d9d0]/80 to-transparent" />
+          </div>
+          <div className="border-t border-[#e4ece6] bg-[#fbfdfb] p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-[#a17b2c]">দৃশ্যের পরিস্থিতি</p><p className="mt-1 text-sm font-semibold text-[#244e38]">{stage.scene}</p></div><button type="button" onClick={() => setInspected((value) => !value)} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#bdd2c3] bg-white px-3 py-2 text-xs font-bold text-[#17603d]"><Eye className="h-4 w-4" /> {inspected ? "তথ্য লুকান" : "বিস্তারিত পরীক্ষা"}</button></div>
+            {inspected && <div className="mt-3 grid gap-2 rounded-xl border border-[#d7e6da] bg-[#f0f7f2] p-3 sm:grid-cols-3">{stock.map((item) => <div key={item.batch} className="text-xs"><strong className="block">{item.name}</strong><span className="mt-1 block text-[#60796a]">{item.batch} · {item.expiry}</span><span className="mt-1 block text-[#39704f]">{item.note}</span></div>)}</div>}
+          </div>
+        </div>
+
+        <div className="rounded-[1.75rem] border border-[#d5e1d7] bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#a17b2c]"><ClipboardCheck className="h-4 w-4" /> সিদ্ধান্তের জায়গা</span><span className="text-xs font-bold text-[#71877c]">০{step + 1} / ০৪</span></div>
+          <h2 className="mt-3 text-2xl font-black text-[#164b38]">{stage.title}</h2><p className="mt-3 text-sm leading-7 text-[#587266]">{stage.intro}</p>
+          <div className="mt-5 rounded-xl bg-[#edf5ef] p-4"><p className="text-[10px] font-extrabold uppercase tracking-wider text-[#39704f]">আপনার কাজ</p><p className="mt-1 text-sm font-bold leading-6 text-[#244e38]">{stage.task}</p></div>
+          <div className="mt-5 space-y-2">{stage.choices.map((choice, index) => <button key={choice.id} type="button" onClick={() => setAnswers((current) => ({ ...current, [step]: choice.id }))} aria-pressed={answers[step] === choice.id} className={`w-full rounded-xl border p-3 text-left text-sm leading-6 transition ${answers[step] === choice.id ? "border-[#006a4e] bg-[#e8f4ed] ring-2 ring-[#006a4e]/10" : "border-[#dbe6dd] hover:border-[#9abda5] hover:bg-[#f8fbf8]"}`}><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#edf4ef] text-[11px] font-black text-[#39704f]">{String.fromCharCode(65 + index)}</span>{choice.label}</button>)}</div>
+          {chosen && <div aria-live="polite" className={`mt-4 rounded-xl p-4 text-sm leading-7 ${chosen.correct ? "bg-[#e8f5ed] text-[#175c3b]" : "bg-[#fff3e6] text-[#80511f]"}`}><div className="flex items-center gap-2 font-extrabold">{chosen.correct ? <BadgeCheck className="h-5 w-5" /> : <AlertTriangle className="h-5 w-5" />}{chosen.correct ? "দায়িত্বশীল সিদ্ধান্ত" : "আবার বিবেচনা করুন"}</div><p className="mt-1">{chosen.feedback}</p></div>}
+          <div className="mt-5 flex flex-wrap gap-2">{step > 0 && <button type="button" onClick={() => { setStep((value) => value - 1); setInspected(false); }} className="rounded-lg border border-[#cdddcf] px-4 py-2.5 text-sm font-bold text-[#42634d]">আগের স্টেশন</button>}{step < 3 ? <button type="button" disabled={!chosen} onClick={goNext} className="inline-flex items-center gap-2 rounded-lg bg-[#006a4e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#004d38] disabled:cursor-not-allowed disabled:opacity-40">পরের স্টেশন <ChevronRight className="h-4 w-4" /></button> : <button type="button" disabled={!finished} onClick={() => setShowGuide(true)} className="inline-flex items-center gap-2 rounded-lg bg-[#006a4e] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">সিমুলেশন শেষ করুন <CheckCircle2 className="h-4 w-4" /></button>}</div>
+        </div>
+      </section>
+
+      {showGuide && <section className="mt-5 rounded-2xl border border-[#b9d5c1] bg-white p-5 shadow-sm sm:p-7" aria-live="polite"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-extrabold text-[#a17b2c]">আপনার অনুশীলনের ফল</p><h2 className="mt-1 text-3xl font-black text-[#006a4e]">{score} / 4</h2></div><button type="button" onClick={restart} className="inline-flex items-center gap-2 rounded-lg border border-[#bdd2c3] px-4 py-2 text-sm font-bold text-[#17603d]"><RotateCcw className="h-4 w-4" /> আবার শুরু</button></div><p className="mt-3 text-sm leading-7 text-[#587266]">{score === 4 ? "চমৎকার! চারটি পরিস্থিতিতেই দায়িত্বশীল সিদ্ধান্ত নিয়েছেন।" : "প্রতিটি সিদ্ধান্তের ব্যাখ্যা আবার দেখুন। ভুলগুলো থেকে শিখে পুনরায় অনুশীলন করুন।"}</p><div className="mt-4 grid gap-2 sm:grid-cols-4">{stages.map((item, index) => <div key={item.short} className="rounded-xl bg-[#f0f7f2] p-3"><p className="text-xs font-bold">{item.short}</p><p className={`mt-1 text-xs font-semibold ${item.choices.find((choice) => choice.id === answers[index])?.correct ? "text-emerald-700" : "text-amber-700"}`}>{item.choices.find((choice) => choice.id === answers[index])?.correct ? "সঠিক সিদ্ধান্ত" : "পুনরালোচনা প্রয়োজন"}</p></div>)}</div></section>}
+
+      <footer className="mt-7 rounded-2xl border border-[#d5e1d7] bg-white p-4 text-center text-xs leading-6 text-[#71877c]"><ShieldCheck className="mx-auto mb-2 h-5 w-5 text-[#39704f]" />এটি কাল্পনিক নমুনা-ভিত্তিক স্বাধীন শিক্ষামূলক সিমুলেশন—সরকারি প্রশিক্ষণ, লাইসেন্সিং বা স্বীকৃত সনদ নয়। কোনো বাস্তব পণ্য বা মাত্রা সুপারিশ করা হয় না। বাস্তব ব্যবহারে সর্বশেষ অনুমোদিত লেবেল ও সরকারি নির্দেশনা যাচাই করুন।</footer>
     </div>
   </main>;
 }
