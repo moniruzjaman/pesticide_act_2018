@@ -6,7 +6,7 @@
 
 <h1 align="center">বালাইনাশক আইন, ২০১৮</h1>
 <p align="center"><strong>খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড</strong><br/>
-<em>Pesticide Act, 2018 (Bangladesh) — the comprehensive field guide for agro-input retailers</em></p>
+<em>Pesticide Act, 2018 (Bangladesh) — an independent field guide and voluntary learning resource for pesticide-sector stakeholders</em></p>
 
 <p align="center">
   <a href="https://pesticideact2018.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/Live_Site-pesticideact2018.vercel.app-006a4e?style=flat-square"></a>
@@ -18,7 +18,7 @@
 </p>
 
 > **সঠিক তথ্যে বিক্রি — নিরাপদ মাঠ — কৃষকের আস্থা।**
-> বাংলাদেশের গ্রামীণ কৃষি উপকরণের দোকান থেকে ধানখেত — এই গাইডটি সেই খুচরা বিক্রেতার জন্য, যিনি প্রতিদিন কৃষকের হাতে বালাইনাশক তুলে দেন। বালাইনাশক আইন ২০১৮-এর ৩৬টি ধারা, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক — সব এক জায়গায়, বাংলায়।
+> বাংলাদেশের কৃষি উপকরণ খাতের ডিলার, কৃষক, সম্প্রসারণকর্মী, শিক্ষার্থী ও অন্যান্য আগ্রহী ব্যক্তির জন্য এটি একটি স্বাধীন শিক্ষামূলক রিসোর্স। বালাইনাশক আইন ২০১৮-এর ৩৬টি ধারা, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক — সব এক জায়গায়, বাংলায়।
 
 ## 🎯 কার জন্য এই গাইড? (Who it is for)
 
@@ -51,9 +51,9 @@
 - **Fonts:** Noto Serif Bengali (headings), Noto Sans Bengali (body), Inter (numerals)
 - **Palette:** Cream background (#FAF6EE), deep forest green primary (#1E4D3B), harvest gold accent (#C7912C)
 - **Responsive:** Mobile-first with hamburger nav, desktop horizontal tabs
-- **Bangladesh feel:** the social preview and app icons are built from a village agro-input shop scene — retailer, farmer, paddy field and the departmental seal — in bottle-green, flag red and harvest gold
+- **Bangladesh feel:** the social preview and app icons use a village agro-input learning scene in bottle-green, flag red and harvest gold
 
-## 🚀 Getting Started
+## 🌱 Voluntary Pesticide Learning Hub\n\nOpen **[/learning](https://pesticideact2018.vercel.app/learning)** for the independent, voluntary learning area. Learners choose a pathway (dealer/retailer, farmer, extension learner, or student/other), explore short Bangla-first lessons, practise a field scenario, and track completion locally in their own browser. Browser-native Bengali text-to-speech is available where the device supports it.\n\n**Status and scope:** This is not a government app, an official DAE training programme, a licensing system, or a government-recognised certification course. Learning progress does not grant a licence, qualification, or authorization. Existing legal references, slide decks, downloads, and the five-tab field guide remain available.\n\n## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js 18+ or Bun
