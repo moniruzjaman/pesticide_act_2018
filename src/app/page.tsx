@@ -594,7 +594,7 @@ export default function Home() {
                 {/* 1200x630 aspect ratio preview */}
                 <div className="relative w-full" style={{ aspectRatio: "1200/630" }}>
                   <img
-                    src="/og-image.png?v=2"
+                    src="/og-image.png?v=3"
                     alt="শেয়ার প্রিভিউ"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
@@ -863,7 +863,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
           <div className="relative min-h-[230px] lg:min-h-full">
             <div className="absolute inset-0 bg-[#062f26]">
               <img
-                src="/og-image.png?v=2"
+                src="/og-image.png?v=3"
                 alt="বালাইনাশক আইন, ২০১৮ — নিরাপদ কৃষি, সঠিক ব্যবহার ও নিরাপদ খাদ্য"
                 className="h-full w-full object-contain p-2 sm:p-3"
                 fetchPriority="high"
