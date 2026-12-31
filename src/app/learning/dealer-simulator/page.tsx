@@ -83,24 +83,59 @@ export default function DealerSimulatorPage() {
       <section className="mt-5 grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="overflow-hidden rounded-[1.75rem] border border-[#d5e1d7] bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-[#e4ece6] px-5 py-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a17b2c]">Virtual shop floor</p><h2 className="mt-1 text-lg font-extrabold">আপনার দোকান · {stations[step].label}</h2></div><span className="rounded-full bg-[#edf5ef] px-3 py-1 text-xs font-bold text-[#39704f]">লাইভ সিমুলেশন</span></div>
-          <div className="relative min-h-[340px] overflow-hidden bg-[#e9eee8] p-4 sm:p-6">
-            <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#d9e3da] to-transparent" />
-            <div className="relative grid h-full min-h-[300px] grid-cols-12 gap-3">
-              <div className="col-span-8 flex flex-col justify-between">
-                <div className="rounded-xl border border-[#b6c9ba] bg-[#f8fbf8] p-3 shadow-sm">
-                  <div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-black tracking-widest text-[#71877c]">SHELF A · SAMPLE ONLY</span><Package className="h-4 w-4 text-[#39704f]" /></div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {stock.map((item, index) => <button key={item.batch} type="button" onClick={() => setInspected(true)} className={`min-w-0 rounded-lg border p-2 text-center transition hover:-translate-y-0.5 ${item.status === "sealed" ? "border-[#a8c9b2] bg-[#e8f3eb]" : "border-[#e4c9a9] bg-[#fff3e6]"}`}><span className="mx-auto flex h-12 items-center justify-center rounded-md bg-white shadow-inner"><Package className={`h-7 w-7 ${item.status === "sealed" ? "text-[#26734b]" : "text-[#a46a35]"}`} /></span><span className="mt-2 block truncate text-[10px] font-extrabold">{item.name}</span><span className="mt-1 block text-[9px] text-[#71877c]">{item.status === "sealed" ? "SEALED" : item.status === "expired" ? "EXPIRED" : "DAMAGED"}</span></button>)}
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[#c4b18a] bg-[#b98c59] p-3 shadow-md"><div className="flex items-center justify-between text-[#fff9ed]"><span className="text-[10px] font-black tracking-widest">SHOP COUNTER</span><ShoppingBag className="h-5 w-5" /></div><div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f8f2e7] p-3 text-xs font-semibold text-[#6a5035]"><FileText className="h-5 w-5 shrink-0" /> {step === 3 ? "বিক্রয় রেজিস্টার · ব্যাচ ও মেয়াদ যাচাই" : step === 2 ? "কৃষকের প্রশ্ন · পরামর্শের আগে যাচাই" : step === 1 ? "মজুত তালিকা · প্যাকেটের অবস্থা" : "লেবেল ডেস্ক · মূল প্যাকেট পরীক্ষা"}</div></div>
-              </div>
-              <div className="col-span-4 flex flex-col gap-3">
-                <div className="flex-1 rounded-xl border border-[#c4d5c7] bg-[#d6e6d8] p-3 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#39704f] shadow-sm"><UserRound className="h-8 w-8" /></div><p className="mt-2 text-xs font-extrabold text-[#315c42]">{step === 2 ? "কৃষক এসেছেন" : "দোকান কর্মী"}</p><p className="mt-1 text-[10px] leading-4 text-[#54735e]">{step === 2 ? "ধানের পাতায় দাগের ছবি দেখাচ্ছেন" : "নিরাপদ ও দায়িত্বশীল সেবা"}</p><span className="mt-3 inline-flex rounded-full bg-white/75 px-2 py-1 text-[9px] font-bold text-[#39704f]">ROLE PLAY</span></div>
-                <div className="rounded-xl border border-[#d8cda9] bg-[#fff8e8] p-3"><div className="flex items-center gap-2 text-[#8b6828]"><AlertTriangle className="h-4 w-4" /><span className="text-[10px] font-black">SAFETY FIRST</span></div><p className="mt-2 text-[10px] leading-4 text-[#765d30]">লেবেল ছাড়া অনুমান নয়। সন্দেহ হলে রেফার করুন।</p></div>
-              </div>
+          <div className="relative min-h-[390px] overflow-hidden bg-[#dce8df] p-3 sm:p-5">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,#fff9e8_0,transparent_32%),linear-gradient(180deg,#dce8df_0%,#c8d9cc_100%)]" />
+            <div className="relative overflow-hidden rounded-2xl border-[5px] border-[#8a6544] bg-[#f4ead6] shadow-[0_12px_30px_rgba(36,62,43,.18)]">
+              <svg viewBox="0 0 900 470" role="img" aria-label="কৃষি উপকরণের দোকানের দৃশ্য: তাক, নমুনা প্যাকেট, কাউন্টার, কৃষক ও কর্মী" className="block h-auto w-full">
+                <defs>
+                  <linearGradient id="shopWall" x2="0" y2="1"><stop stopColor="#fff8e8"/><stop offset="1" stopColor="#e8d9bd"/></linearGradient>
+                  <linearGradient id="counterWood" x2="0" y2="1"><stop stopColor="#b9824f"/><stop offset="1" stopColor="#70452e"/></linearGradient>
+                  <linearGradient id="shopFloor" x2="0" y2="1"><stop stopColor="#d6c4a5"/><stop offset="1" stopColor="#a88b69"/></linearGradient>
+                </defs>
+                <rect width="900" height="470" fill="url(#shopWall)"/>
+                <rect x="0" y="0" width="900" height="48" fill="#164b38"/>
+                <text x="30" y="31" fill="#fff8e8" fontSize="19" fontWeight="800">কৃষি উপকরণ কেন্দ্র · PRACTICE SHOP</text>
+                <rect x="38" y="72" width="250" height="155" rx="8" fill="#b9d5c2" stroke="#78573c" strokeWidth="10"/>
+                <rect x="50" y="84" width="226" height="130" rx="3" fill="#d8ebdb"/>
+                <path d="M50 180 Q115 120 165 172 T276 154 V214 H50Z" fill="#72a77b"/>
+                <path d="M50 194 Q140 150 200 195 T276 180 V214 H50Z" fill="#387b54"/>
+                <path d="M164 84V214M50 149H276" stroke="#fff8e8" strokeWidth="7"/>
+                <rect x="330" y="76" width="330" height="175" rx="8" fill="#8b6240"/>
+                <rect x="342" y="88" width="306" height="150" rx="4" fill="#ead9b9"/>
+                <path d="M342 138H648M342 188H648" stroke="#795337" strokeWidth="9"/>
+                <g stroke="#704a31" strokeWidth="3">
+                  <rect x="360" y="99" width="48" height="35" rx="5" fill="#f3f0df"/><rect x="423" y="99" width="48" height="35" rx="5" fill="#d6e8d8"/><rect x="486" y="99" width="48" height="35" rx="5" fill="#f0d59a"/><rect x="549" y="99" width="48" height="35" rx="5" fill="#d8e6ed"/>
+                  <rect x="360" y="149" width="48" height="35" rx="5" fill="#d8e6ed"/><rect x="423" y="149" width="48" height="35" rx="5" fill="#f3f0df"/><rect x="486" y="149" width="48" height="35" rx="5" fill="#d6e8d8"/><rect x="549" y="149" width="48" height="35" rx="5" fill="#f0d59a"/>
+                </g>
+                <g transform="translate(685 82)">
+                  <circle cx="68" cy="42" r="28" fill="#9b6245"/><path d="M39 39Q42 3 69 12Q96 9 98 40Z" fill="#315c42"/><path d="M25 151Q22 83 68 78Q114 83 111 151Z" fill="#397b56"/><path d="M41 94L4 137M95 94L132 137" stroke="#9b6245" strokeWidth="15" strokeLinecap="round"/><path d="M48 151L40 204M88 151L98 204" stroke="#354c3d" strokeWidth="19" strokeLinecap="round"/>
+                  <rect x="102" y="108" width="48" height="40" rx="5" fill="#fff8e8" stroke="#8a6544" strokeWidth="3"/><path d="M112 121H140M112 131H137" stroke="#397b56" strokeWidth="4"/>
+                </g>
+                <rect x="0" y="275" width="900" height="195" fill="url(#shopFloor)"/>
+                <path d="M0 285H900" stroke="#896a4b" strokeWidth="8"/>
+                <rect x="90" y="290" width="620" height="105" rx="10" fill="url(#counterWood)" stroke="#68452f" strokeWidth="8"/>
+                <rect x="110" y="305" width="580" height="14" rx="5" fill="#d9aa72"/>
+                <rect x="150" y="330" width="140" height="52" rx="6" fill="#f6f0df" stroke="#725239" strokeWidth="3"/>
+                <text x="166" y="352" fill="#315c42" fontSize="15" fontWeight="800">রেজিস্টার</text><path d="M166 363H273M166 372H252" stroke="#9caa9d" strokeWidth="3"/>
+                <g transform="translate(335 317)">
+                  <path d="M8 18Q8 0 27 0H65Q84 0 84 18V66H8Z" fill="#f4f0d9" stroke="#3b6c4a" strokeWidth="4"/><rect x="18" y="20" width="56" height="25" rx="3" fill="#3b8056"/><text x="46" y="38" fill="white" textAnchor="middle" fontSize="11" fontWeight="800">SAMPLE</text><path d="M27 53H65" stroke="#9b6e3d" strokeWidth="4"/>
+                </g>
+                <g transform="translate(455 320)">
+                  <path d="M8 18Q8 0 27 0H65Q84 0 84 18V66H8Z" fill="#f7e7c9" stroke="#b06b36" strokeWidth="4"/><rect x="18" y="20" width="56" height="25" rx="3" fill="#b06b36"/><text x="46" y="38" fill="white" textAnchor="middle" fontSize="11" fontWeight="800">DEMO</text><path d="M27 53H65" stroke="#9b6e3d" strokeWidth="4"/>
+                </g>
+                <g transform="translate(575 320)">
+                  <path d="M8 18Q8 0 27 0H65Q84 0 84 18V66H8Z" fill="#f0d9d1" stroke="#a65a4e" strokeWidth="4"/><path d="M16 17L74 63M74 17L16 63" stroke="#a65a4e" strokeWidth="4"/><text x="46" y="84" fill="#fff8e8" textAnchor="middle" fontSize="11" fontWeight="800">CHECK</text>
+                </g>
+                <g transform="translate(40 330)">
+                  <circle cx="40" cy="25" r="23" fill="#9b6245"/><path d="M17 22Q18 -3 43 2Q62 7 63 25Z" fill="#315c42"/><path d="M5 115Q3 58 40 56Q77 58 75 115Z" fill="#326b9a"/><path d="M25 112L20 145M55 112L61 145" stroke="#354c3d" strokeWidth="14" strokeLinecap="round"/>
+                </g>
+                <rect x="735" y="290" width="135" height="130" rx="8" fill="#e6d6b7" stroke="#8a6544" strokeWidth="5"/><text x="802" y="320" fill="#315c42" fontSize="14" textAnchor="middle" fontWeight="800">নিরাপত্তা</text><path d="M758 340H846M758 354H846M758 368H832" stroke="#8a6544" strokeWidth="4"/>
+              </svg>
             </div>
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t from-[#d0d9d0]/80 to-transparent" />
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {stock.map((item) => <button key={item.batch} type="button" onClick={() => setInspected(true)} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="font-bold text-[#315c42]">দোকানের দৃশ্য · {stations[step].label}</span><span className="text-[#668074]">নমুনা পরিবেশ · বাস্তব লেনদেন নয়</span></div>
           </div>
           <div className="border-t border-[#e4ece6] bg-[#fbfdfb] p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-[#a17b2c]">দৃশ্যের পরিস্থিতি</p><p className="mt-1 text-sm font-semibold text-[#244e38]">{stage.scene}</p></div><button type="button" onClick={() => setInspected((value) => !value)} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#bdd2c3] bg-white px-3 py-2 text-xs font-bold text-[#17603d]"><Eye className="h-4 w-4" /> {inspected ? "তথ্য লুকান" : "বিস্তারিত পরীক্ষা"}</button></div>
             {inspected && <div className="mt-3 grid gap-2 rounded-xl border border-[#d7e6da] bg-[#f0f7f2] p-3 sm:grid-cols-3">{stock.map((item) => <div key={item.batch} className="text-xs"><strong className="block">{item.name}</strong><span className="mt-1 block text-[#60796a]">{item.batch} · {item.expiry}</span><span className="mt-1 block text-[#39704f]">{item.note}</span></div>)}</div>}
