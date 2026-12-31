@@ -661,7 +661,7 @@ export default function Home() {
                   icon={<FileText className="w-5 h-5" />}
                   onClick={() => shareToPlatform("email")}
                 />
-                {typeof navigator !== "undefined" && navigator.share && (
+                {typeof navigator !== "undefined" && typeof navigator.share === "function" && (
                   <SharePlatformBtn
                     label="আরও..."
                     color="#006a4e"
