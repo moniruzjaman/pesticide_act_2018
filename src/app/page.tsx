@@ -834,6 +834,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
               <Button onClick={() => onNavigate("slides")} variant="outline" className="border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white">
                 <Presentation className="mr-2 h-4 w-4" /> দৃশ্যভিত্তিক প্রশিক্ষণ
               </Button>
+              <a href="/learning" className="inline-flex items-center rounded-md bg-[#f5d98b] px-4 py-2 text-sm font-semibold text-[#073d30] hover:bg-[#f0cd68]">শেখা শুরু করুন</a>
             </div>
           </div>
           <div className="relative min-h-[230px] lg:min-h-full">
