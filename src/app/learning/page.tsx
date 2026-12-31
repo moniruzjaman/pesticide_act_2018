@@ -225,9 +225,27 @@ export default function LearningHubPage() {
           {scenarioAnswer && <div className={`mt-4 rounded-xl p-4 text-sm leading-7 ${scenarioChoices.find((choice) => choice.id === scenarioAnswer)?.correct ? "bg-[#e8f5ed] text-[#175c3b]" : "bg-[#fff5e8] text-[#79511c]"}`}><strong>{scenarioChoices.find((choice) => choice.id === scenarioAnswer)?.correct ? "ভালো সিদ্ধান্ত!" : "আরেকবার ভাবুন।"}</strong> {scenarioChoices.find((choice) => choice.id === scenarioAnswer)?.feedback}<button onClick={() => setScenarioAnswer(null)} className="ml-2 inline-flex items-center gap-1 font-semibold underline"><RotateCcw className="h-3 w-3" /> আবার চেষ্টা</button></div>}
         </section>
 
+        <section className="mt-10" aria-labelledby="download-heading">
+          <div className="mb-4"><p className="text-xs font-bold uppercase tracking-wider text-[#b08425]">ডাউনলোড করে ব্যবহার করুন</p><h2 id="download-heading" className="mt-1 text-2xl font-bold text-[#064b38]">মাঠ ও দোকানের ব্যবহারিক চেকলিস্ট</h2><p className="mt-2 text-sm text-[#668074]">প্রিন্ট বা অফলাইনে রাখার জন্য বিনামূল্যের বাংলা রিসোর্স।</p></div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <a href="/learning/dealer-shop-checklist-bn.txt" download className="rounded-2xl border border-[#d8e8de] bg-white p-5 transition hover:border-[#006a4e] hover:shadow-sm"><div className="flex items-center gap-2 font-bold text-[#164b38]"><BookOpen className="h-5 w-5 text-[#006a4e]" /> ডিলার দোকান ব্যবস্থাপনা চেকলিস্ট</div><p className="mt-2 text-sm leading-6 text-[#587266]">পণ্য গ্রহণ, সংরক্ষণ, কৃষকের সঙ্গে কথা বলা, নথি ও জরুরি নিরাপত্তা।</p><span className="mt-3 inline-block text-sm font-semibold text-[#006a4e]">বাংলা TXT ডাউনলোড ↓</span></a>
+            <a href="/learning/field-safety-checklist-bn.txt" download className="rounded-2xl border border-[#d8e8de] bg-white p-5 transition hover:border-[#006a4e] hover:shadow-sm"><div className="flex items-center gap-2 font-bold text-[#164b38]"><ShieldCheck className="h-5 w-5 text-[#006a4e]" /> মাঠপর্যায়ের নিরাপদ ব্যবহার চেকলিস্ট</div><p className="mt-2 text-sm leading-6 text-[#587266]">সমস্যা যাচাই, IPM, লেবেল, PPE, PHI/REI ও পরিবেশ সুরক্ষা।</p><span className="mt-3 inline-block text-sm font-semibold text-[#006a4e]">বাংলা TXT ডাউনলোড ↓</span></a>
+          </div>
+        </section>
+
         <section className="mt-8 grid gap-4 sm:grid-cols-2">
           <a href="https://prism.dae.gov.bd/" target="_blank" rel="noreferrer" className="rounded-2xl border border-[#d8e8de] bg-white p-5 hover:border-[#006a4e]"><div className="flex items-center gap-2 font-bold text-[#164b38]"><ShieldCheck className="h-5 w-5 text-[#006a4e]" /> DAE PRISM পোর্টাল</div><p className="mt-2 text-sm leading-6 text-[#587266]">লাইসেন্স-সংক্রান্ত সরকারি তথ্য ও সেবা দেখতে মূল পোর্টালে যান।</p><span className="mt-3 inline-block text-sm font-semibold text-[#006a4e]">পোর্টাল খুলুন ↗</span></a>
           <a href="/" className="rounded-2xl border border-[#d8e8de] bg-white p-5 hover:border-[#006a4e]"><div className="flex items-center gap-2 font-bold text-[#164b38]"><BookOpen className="h-5 w-5 text-[#006a4e]" /> আইন ও ফিল্ড গাইড</div><p className="mt-2 text-sm leading-6 text-[#587266]">বিদ্যমান আইন, স্লাইড, ডাউনলোড ও অন্যান্য রিসোর্সে ফিরে যান।</p><span className="mt-3 inline-block text-sm font-semibold text-[#006a4e]">ফিল্ড গাইড দেখুন ↗</span></a>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-[#d8e8de] bg-[#f0f7f2] p-5">
+          <h2 className="font-bold text-[#164b38]">আরও যাচাইযোগ্য তথ্যসূত্র</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#587266]">
+            <li><a className="font-semibold text-[#006a4e] underline" href="https://dae.gov.bd/" target="_blank" rel="noreferrer">কৃষি সম্প্রসারণ অধিদপ্তর (DAE)</a> — সরকারি প্রকাশনা ও হালনাগাদ তথ্য।</li>
+            <li><a className="font-semibold text-[#006a4e] underline" href="https://prism.dae.gov.bd/" target="_blank" rel="noreferrer">DAE PRISM</a> — সরকারি লাইসেন্স-সংক্রান্ত পোর্টাল।</li>
+            <li><a className="font-semibold text-[#006a4e] underline" href="https://blog.plantwise.org/2026/01/22/plantwiseplus-develops-agro-input-dealer-training-scheme-with-bangladesh-government/" target="_blank" rel="noreferrer">CABI PlantwisePlus: Bangladesh agro-input dealer training</a> — প্রশিক্ষণ-উদ্যোগ সম্পর্কে প্রেক্ষাপট।</li>
+          </ul>
+          <p className="mt-3 text-xs leading-5 text-[#71877c]">এই রিসোর্সগুলো শেখার সহায়ক; এগুলো কোনো পণ্যের অনুমোদন, সরকারি নির্দেশনা বা আইনি পরামর্শের বিকল্প নয়।</p>
         </section>
 
         <footer className="mt-12 border-t border-[#d8e8de] py-6 text-center text-xs leading-6 text-[#71877c]">
