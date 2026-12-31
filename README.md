@@ -53,7 +53,19 @@
 - **Responsive:** Mobile-first with hamburger nav, desktop horizontal tabs
 - **Bangladesh feel:** the social preview and app icons use a village agro-input learning scene in bottle-green, flag red and harvest gold
 
-## 🌱 Voluntary Pesticide Learning Hub\n\nOpen **[/learning](https://pesticideact2018.vercel.app/learning)** for the independent, voluntary learning area. Learners choose a pathway (dealer/retailer, farmer, extension learner, or student/other), explore 10 Bangla-first topics, complete hands-on field tasks and topic knowledge checks, practise a field scenario, and track completion locally in their own browser. Browser-native Bengali text-to-speech is available where the device supports it. The Home/Overview tab now displays a prominent new-learning announcement, with direct links in desktop and mobile navigation.\n\n**Downloads:** The learning area provides a dealer shop-management checklist and a field safety checklist in Bangla as plain-text files for printing or offline use.\n\n**Status and scope:** This is not a government app, an official DAE training programme, a licensing system, or a government-recognised certification course. Learning progress does not grant a licence, qualification, or authorization. Existing legal references, slide decks, downloads, AI helper and the five-tab field guide remain available.\n\n## 🚀 Getting Started
+## 🌱 Voluntary Pesticide Learning Hub
+
+Open **[/learning](https://pesticideact2018.vercel.app/learning)** for the independent learning area. Learners choose a pathway, explore 10 Bangla-first topics, complete field tasks and knowledge checks, practise scenarios, and track progress locally. The Home tab and navigation link directly to the hub.
+
+### Dealer-shop simulator
+
+Open **[/learning/dealer-simulator](https://pesticideact2018.vercel.app/learning/dealer-simulator)** to practise label interpretation, stock and expiry checks, responsible farmer communication, and recordkeeping through four interactive scenarios. The sample stock is fictional and does not represent real products or legal requirements.
+
+**Downloads:** Bangla dealer shop-management and field-safety checklists are available for printing or offline use.
+
+**Status and scope:** This is an independent educational resource—not a government app, official DAE training programme, licensing system, or government-recognised certification. Learning progress does not grant a licence, qualification, or authorization. Existing legal references, slide decks, downloads, AI helper and the five-tab field guide remain available.
+
+## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js 18+ or Bun
