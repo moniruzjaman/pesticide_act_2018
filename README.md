@@ -65,6 +65,10 @@ Open **[/learning/dealer-simulator](https://pesticideact2018.vercel.app/learning
 
 **Status and scope:** This is an independent educational resource—not a government app, official DAE training programme, licensing system, or government-recognised certification. Learning progress does not grant a licence, qualification, or authorization. Existing legal references, slide decks, downloads, AI helper and the five-tab field guide remain available.
 
+## 📊 Admin analytics
+
+Vercel Web Analytics is enabled for the Vercel project and the app includes its page-view tracking component. Admins can open the Vercel dashboard, select `pesticide_act_2018`, then choose **Analytics** to review unique visitors, page views, popular routes, referrers, country, device, browser and operating-system breakdowns. Select the timeframe and Production environment before reviewing. The Hobby plan currently includes 50,000 events per month; check team plan and usage before relying on that allowance. Analytics is aggregate and privacy-preserving: it does not show a live list of named people, exact GPS positions, or a guaranteed real-time “who is online” view.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
