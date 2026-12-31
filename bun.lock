@@ -90,31 +90,9 @@
     "@vercel/analytics": [
       "@vercel/analytics@2.0.1",
       "https://registry.npmjs.org/@vercel/analytics/-/analytics-2.0.1.tgz",
-      {
-        "peerDependencies": {
-          "@remix-run/react": "^2",
-          "@sveltejs/kit": "^1 || ^2",
-          "next": ">= 13",
-          "nuxt": ">= 3",
-          "react": "^18 || ^19 || ^19.0.0-rc",
-          "svelte": ">= 4",
-          "vue": "^3",
-          "vue-router": "^4"
-        },
-        "peerDependenciesMeta": {
-          "@remix-run/react": { "optional": true },
-          "@sveltejs/kit": { "optional": true },
-          "next": { "optional": true },
-          "nuxt": { "optional": true },
-          "react": { "optional": true },
-          "svelte": { "optional": true },
-          "vue": { "optional": true },
-          "vue-router": { "optional": true }
-        }
-      },
+      {},
       "sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g=="
     ],
-
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "https://registry.npmjs.com/@alloc/quick-lru/-/quick-lru-5.2.0.tgz", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.28.6", "https://registry.npmjs.com/@babel/code-frame/-/code-frame-7.28.6.tgz", { "dependencies": { "@babel/helper-validator-identifier": "^7.28.5", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-JYgintcMjRiCvS8mMECzaEn+m3PfoQiyqukOMCCVQtoJGYJw8j/8LBJEiqkHLkfwCcs74E3pbAUFNg7d9VNJ+Q=="],
