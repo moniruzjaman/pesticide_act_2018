@@ -405,7 +405,7 @@ export default function Home() {
             <TabButton id="slides" active={activeTab} onClick={setActiveTab}>স্লাইড</TabButton>
             <TabButton id="downloads" active={activeTab} onClick={setActiveTab}>ডাউনলোড</TabButton>
             <TabButton id="ai" active={activeTab} onClick={setActiveTab}>AI সহায়ক</TabButton>
-            <a href="/learning" className="rounded-md px-3 py-2 text-sm font-semibold text-[#006a4e] hover:bg-[#e6f4ed]">শিখুন</a>
+            <a href="/learning" className="relative rounded-md px-3 py-2 text-sm font-semibold text-[#006a4e] hover:bg-[#e6f4ed]">শিখুন <span className="ml-1 rounded-full bg-[#f5d98b] px-1.5 py-0.5 text-[9px] font-bold text-[#624a12]">নতুন</span></a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -443,7 +443,7 @@ export default function Home() {
             <TabButton id="slides" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>স্লাইড</TabButton>
             <TabButton id="downloads" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>ডাউনলোড</TabButton>
             <TabButton id="ai" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>AI সহায়ক</TabButton>
-            <a href="/learning" className="col-span-2 rounded-md px-3 py-2 text-center text-sm font-semibold text-[#006a4e] hover:bg-[#e6f4ed]">বালাইনাশক শেখার কেন্দ্র</a>
+            <a href="/learning" className="col-span-2 rounded-md bg-[#e6f4ed] px-3 py-2 text-center text-sm font-bold text-[#006a4e] hover:bg-[#d6ecdf]">নতুন · বালাইনাশক শেখার কেন্দ্র ↗</a>
           </div>
         )}
       </header>
@@ -802,6 +802,20 @@ function TabButton({ id, active, onClick, children, full }: {
 function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) => void; onChapterClick: (slideNum: number) => void }) {
   return (
     <div className="space-y-6">
+      {/* New learning hub announcement — visible on every Home/Overview visit */}
+      <a href="/learning" className="group block rounded-2xl border border-[#c7dfcf] bg-gradient-to-r from-[#e8f5ed] via-white to-[#fff8e7] p-4 shadow-sm transition hover:border-[#006a4e] hover:shadow-md sm:p-5" aria-label="নতুন বালাইনাশক জ্ঞান ও দক্ষতা কেন্দ্র খুলুন">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="inline-flex shrink-0 rounded-full bg-[#f5d98b] px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#624a12]">নতুন আপডেট</span>
+            <div>
+              <h2 className="font-serif-bn text-lg font-bold text-[#064b38] sm:text-xl">বালাইনাশক জ্ঞান ও দক্ষতা কেন্দ্র</h2>
+              <p className="mt-1 text-sm leading-6 text-[#49665a]">ডিলার, কৃষক, সম্প্রসারণকর্মী ও শিক্ষার্থীদের জন্য বিনামূল্যের স্বেচ্ছামূলক শেখা—১০টি বিষয়, হাতে-কলমে অনুশীলন ও ছোট কুইজ।</p>
+              <p className="mt-1 text-xs text-[#71877c]">স্বাধীন শিক্ষামূলক রিসোর্স; DAE-এর সরকারি অ্যাপ বা আনুষ্ঠানিক প্রশিক্ষণ নয়।</p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#006a4e] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#004d38]">শেখা শুরু করুন ↗</span>
+        </div>
+      </a>
       {/* Immersive, content-led opening scene */}
       <Card className="learning-hero relative overflow-hidden border-0 bg-[#073d30] p-0 text-white shadow-2xl">
         <div className="grid lg:grid-cols-[1.02fr_0.98fr] min-h-[390px]">
