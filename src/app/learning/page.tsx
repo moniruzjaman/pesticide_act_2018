@@ -43,6 +43,20 @@ const quizBank: Record<string, { question: string; options: string[]; correct: n
   records: { question: "মেয়াদোত্তীর্ণ বা ক্ষতিগ্রস্ত পণ্য পাওয়া গেলে কী করবেন?", options: ["দ্রুত বিক্রি করে দিন", "নতুন লেবেল লাগিয়ে রাখুন", "বিক্রির জন্য সরিয়ে আলাদা করুন এবং সরবরাহকারী/উপযুক্ত কর্তৃপক্ষের নির্দেশনা নিন"], correct: 2, explanation: "সন্দেহজনক বা মেয়াদোত্তীর্ণ পণ্য বিক্রি করবেন না; নিরাপদ ব্যবস্থাপনার নির্দেশনা নিন।" },
 };
 
+
+const practiceTasks: Record<string, string> = {
+  basics: "একটি পণ্যের লেবেল হাতে নিয়ে ব্র্যান্ড নাম, সক্রিয় উপাদান, ফর্মুলেশন ও নিবন্ধন তথ্য আলাদা করে চিহ্নিত করুন।",
+  label: "একটি লেবেল থেকে অনুমোদিত ফসল, লক্ষ্যবস্তু, সতর্কতা, PPE এবং PHI/REI থাকলে তা নোট করুন।",
+  diagnosis: "একটি আক্রান্ত জমি পর্যবেক্ষণ করে ফসলের পর্যায়, লক্ষণের বিস্তার, মাঠের অবস্থা ও আগের ব্যবস্থাপনা লিখে রাখুন।",
+  ipm: "নিজের পরিচিত একটি ফসলের জন্য অন্তত তিনটি অ-রাসায়নিক প্রতিরোধ বা ব্যবস্থাপনা পদ্ধতি তালিকাভুক্ত করুন।",
+  "safe-use": "একটি বাস্তব কাজের আগে লেবেল দেখে প্রয়োজনীয় PPE ও আশপাশের মানুষ/পশু/পানির উৎস সুরক্ষার ব্যবস্থা চিহ্নিত করুন।",
+  storage: "একটি দোকান বা খামারের সংরক্ষণ স্থান পর্যবেক্ষণ করে খাদ্য, শিশু, পানি, তাপ ও প্যাকেটের অখণ্ডতার ঝুঁকি খুঁজুন।",
+  resistance: "দুটি পণ্যের লেবেলে কার্যপদ্ধতি/IRAC-FRAC-HRAC তথ্য থাকলে তুলনা করুন; নিশ্চিত না হলে অনুমান করবেন না।",
+  environment: "একটি খামারের পানির উৎস, মৌমাছি/উপকারী পোকা ও বর্জ্য ব্যবস্থাপনার সম্ভাব্য ঝুঁকি চিহ্নিত করুন।",
+  law: "আইন-সংক্রান্ত কোনো প্রশ্ন এলে মূল সরকারি আইন/গেজেট বা DAE-এর হালনাগাদ প্রকাশনায় কোন তথ্য যাচাই করবেন তা লিখুন।",
+  records: "একটি নমুনা স্টক রেজিস্টারে পণ্যের নাম, ব্যাচ/লট, মেয়াদ, প্রাপ্তির উৎস ও মজুতের অবস্থা নথিভুক্ত করুন।",
+};
+
 const roleFirst: Record<PathwayId, string[]> = {
   dealer: ["label", "storage", "records", "diagnosis", "safe-use"],
   farmer: ["diagnosis", "ipm", "label", "safe-use", "environment"],
@@ -194,7 +208,8 @@ export default function LearningHubPage() {
             <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-bold text-[#b08425]">শেখার পাঠ</p><h2 className="mt-1 text-2xl font-bold text-[#064b38]">{selectedModule.title}</h2></div><button onClick={() => setActiveModule(null)} className="rounded-lg border border-[#d8e8de] px-3 py-1.5 text-sm text-[#557467]">বন্ধ করুন</button></div>
             <p className="mt-4 text-sm leading-7 text-[#49665a]">{selectedModule.description} যেকোনো পণ্য ব্যবহারের ক্ষেত্রে সংশ্লিষ্ট পণ্যের অনুমোদিত লেবেল ও প্রযোজ্য নির্দেশনা অনুসরণ করুন। এই পাঠ সাধারণ সচেতনতার জন্য; নির্দিষ্ট পণ্য বা মাত্রা নির্ধারণের বিকল্প নয়।</p>
             <div className="mt-5 rounded-xl bg-[#f1f7f3] p-4"><h3 className="font-bold text-[#164b38]">এই পাঠে যা শিখবেন</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-[#49665a]">{selectedModule.lesson.map((point, index) => <li key={index}>{point}</li>)}</ul></div>
-            {selectedQuiz && <div className="mt-5 rounded-xl border border-[#d8e8de] p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#b08425]">নিজেকে যাচাই করুন</p><h3 className="mt-2 font-bold text-[#164b38]">{selectedQuiz.question}</h3><div className="mt-3 grid gap-2">{selectedQuiz.options.map((option, index) => <button key={option} onClick={() => setQuizAnswer(index)} aria-pressed={quizAnswer === index} className={`rounded-lg border p-3 text-left text-sm leading-6 ${quizAnswer === index ? "border-[#006a4e] bg-[#eaf5ee]" : "border-[#d8e8de] hover:bg-[#f5faf6]"}`}>{String.fromCharCode(ক.charCodeAt(0) + index)}. {option}</button>)}</div>{quizAnswer !== null && <p className={`mt-3 rounded-lg p-3 text-sm leading-6 ${quizAnswer === selectedQuiz.correct ? "bg-[#e8f5ed] text-[#175c3b]" : "bg-[#fff5e8] text-[#79511c]"}`}><strong>{quizAnswer === selectedQuiz.correct ? "সঠিক উত্তর।" : "এটি সঠিক নয়।"}</strong> {selectedQuiz.explanation}</p>}</div>}
+<div className="mt-5 rounded-xl border border-[#e7d8ad] bg-[#fffaf0] p-4"><p className="text-xs font-bold text-[#98711f]">বাস্তব অনুশীলন</p><p className="mt-2 text-sm leading-7 text-[#68552a]">{practiceTasks[selectedModule.id]}</p></div>
+            {selectedQuiz && <div className="mt-5 rounded-xl border border-[#d8e8de] p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#b08425]">নিজেকে যাচাই করুন</p><h3 className="mt-2 font-bold text-[#164b38]">{selectedQuiz.question}</h3><div className="mt-3 grid gap-2">{selectedQuiz.options.map((option, index) => <button key={option} onClick={() => setQuizAnswer(index)} aria-pressed={quizAnswer === index} className={`rounded-lg border p-3 text-left text-sm leading-6 ${quizAnswer === index ? "border-[#006a4e] bg-[#eaf5ee]" : "border-[#d8e8de] hover:bg-[#f5faf6]"}`}>{["ক", "খ", "গ"][index]}. {option}</button>)}</div>{quizAnswer !== null && <p className={`mt-3 rounded-lg p-3 text-sm leading-6 ${quizAnswer === selectedQuiz.correct ? "bg-[#e8f5ed] text-[#175c3b]" : "bg-[#fff5e8] text-[#79511c]"}`}><strong>{quizAnswer === selectedQuiz.correct ? "সঠিক উত্তর।" : "এটি সঠিক নয়।"}</strong> {selectedQuiz.explanation}</p>}</div>}
             <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => audioOn ? stopAudio() : speak(`${selectedModule.title}। ${selectedModule.description} প্রথমে তথ্য যাচাই করুন। পণ্যের লেবেল ও নির্ভরযোগ্য উৎসের নির্দেশনা অনুসরণ করুন।`)} className="inline-flex items-center gap-2 rounded-lg border border-[#c8dfd1] px-4 py-2 text-sm font-semibold text-[#006a4e]">{audioOn ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />} {audioOn ? "অডিও বন্ধ" : "শুনুন"}</button><button disabled={selectedQuiz ? quizAnswer !== selectedQuiz.correct : false} onClick={() => markComplete(selectedModule.id)} className="inline-flex items-center gap-2 rounded-lg bg-[#006a4e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#004d38] disabled:cursor-not-allowed disabled:opacity-40"><CheckCircle2 className="h-4 w-4" /> পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন</button></div>
             <p className="mt-3 text-xs text-[#71877c]">অডিওর জন্য আপনার ব্রাউজারের বাংলা টেক্সট-টু-স্পিচ সুবিধা ব্যবহার করা হয়; কণ্ঠের প্রাপ্যতা ডিভাইসভেদে ভিন্ন হতে পারে।</p>
           </section>
