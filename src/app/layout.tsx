@@ -30,7 +30,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pesticideact2018.v
 // OG image: absolute URL on the public production domain (the team-scoped *.vercel.app alias sits behind
 // Vercel Authentication, which social crawlers cannot pass). The ?v= cache-buster makes crawlers fetch the
 // current artwork instead of a previously cached copy — bump it whenever og-image.png changes.
-const OG_IMAGE_VERSION = "4";
+const OG_IMAGE_VERSION = "3";
 const OG_IMAGE_URL = process.env.NEXT_PUBLIC_OG_IMAGE_URL || `${SITE_URL}/og-image.png?v=${OG_IMAGE_VERSION}`;
 const SITE_TITLE = "বালাইনাশক আইন, ২০১৮ — স্বাধীন ফিল্ড গাইড ও শেখার কেন্দ্র";
 const SITE_DESC =
