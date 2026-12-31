@@ -1,17 +1,44 @@
-# বালাইনাশক আইন, ২০১৮ — খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড
+<p align="center">
+  <a href="https://pesticideact2018.vercel.app">
+    <img src="public/og-image.png" alt="বালাইনাশক আইন, ২০১৮ — খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড" width="100%" />
+  </a>
+</p>
 
-> **Pesticide Act, 2018 (Bangladesh) — Comprehensive Retailer Field Guide**
-> A Next.js 16 web app integrating the full Pesticide Act 2018 (Bangla), a 47-slide training deck viewer, a download center, and Qwen AI smart assistant.
+<h1 align="center">বালাইনাশক আইন, ২০১৮</h1>
+<p align="center"><strong>খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড</strong><br/>
+<em>Pesticide Act, 2018 (Bangladesh) — the comprehensive field guide for agro-input retailers</em></p>
+
+<p align="center">
+  <a href="https://pesticideact2018.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/Live_Site-pesticideact2018.vercel.app-006a4e?style=flat-square"></a>
+  <img alt="Pesticide Act 2018" src="https://img.shields.io/badge/Pesticide_Act-2018-b8860b?style=flat-square">
+  <img alt="36 sections" src="https://img.shields.io/badge/Act_Sections-36-c7912c?style=flat-square">
+  <img alt="47 slides" src="https://img.shields.io/badge/Training_Slides-47-c7912c?style=flat-square">
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black?style=flat-square">
+  <img alt="Offline PWA" src="https://img.shields.io/badge/Offline-PWA-1E4D3B?style=flat-square">
+</p>
+
+> **সঠিক তথ্যে বিক্রি — নিরাপদ মাঠ — কৃষকের আস্থা।**
+> বাংলাদেশের গ্রামীণ কৃষি উপকরণের দোকান থেকে ধানখেত — এই গাইডটি সেই খুচরা বিক্রেতার জন্য, যিনি প্রতিদিন কৃষকের হাতে বালাইনাশক তুলে দেন। বালাইনাশক আইন ২০১৮-এর ৩৬টি ধারা, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক — সব এক জায়গায়, বাংলায়।
+
+## 🎯 কার জন্য এই গাইড? (Who it is for)
+
+| বিক্রেতা যা করেন | গাইড যা দেয় |
+|---|---|
+| **দোকানে কৃষকের প্রশ্নের উত্তর দেন** — কোন পণ্য, কোন ডোজ, কোন ফসলে | ৩৬টি ধারার ইন্টারঅ্যাকটিভ আইনি রেফারেন্স (বাংলা/English), সার্চ ও TTS সহ |
+| **লাইসেন্স, মেয়াদ ও লেবেল যাচাই করেন** | ধারা ১৮-এর লাইসেন্সিং, ভেজাল শনাক্তকরণ, জরিমানা ও পরিদর্শকের ক্ষমতা — এক ক্লিকে |
+| **কৃষককে নিরাপদ ব্যবহার বোঝান** | ৪৭টি স্লাইডের প্রশিক্ষণ ডেক (অটোপ্লে, কীবোর্ড নেভিগেশন) |
+| **মাঠে বা দোকানে ইন্টারনেট নেই** | অফলাইন PWA, সম্পূর্ণ ZIP প্যাকেজ (৩৪ MB), প্রতি ধারার আলাদা ডাউনলোড |
+| **নতুন প্রশ্নে উত্তর দরকার** | Qwen AI সহায়ক — ৮টি পূর্ব-প্রস্তুত প্রশ্ন ও নিজের প্রশ্ন লেখার সুবিধা |
 
 ## 🌟 Features
 
 ### Five-Tab Single-Page App
 | Tab | Description |
 |-----|-------------|
-| **সূচি (Overview)** | Hero, quick stats, 7-chapter grid, feature cards |
+| **সূচি (Overview)** | Hero, quick stats, chapter grid, content-led learning scenes |
 | **আইন (Act)** | Full Pesticide Act 2018 embedded as interactive iframe — 36 sections, bilingual (BN/EN), TTS audio, tabs, search |
 | **স্লাইড (Slides)** | Image-based slideshow of all 47 PPT slides with **autoplay**, speed control (3/5/8/12s), progress bar, keyboard navigation |
-| **ডাউনলোড (Downloads)** | Full PPTX (29MB), HTML act (43KB), all-sections TXT, per-section download (36 individual files) with live search, offline ZIP (34MB) |
+| **ডাউনলোড (Downloads)** | Full PPTX decks, HTML act, all-sections TXT, per-section download (36 individual files) with live search, offline ZIP |
 | **Qwen AI** | Smart assistant — 8 suggested questions, custom input, popup + clipboard copy |
 
 ### Smart Qwen AI Integration
@@ -24,6 +51,7 @@
 - **Fonts:** Noto Serif Bengali (headings), Noto Sans Bengali (body), Inter (numerals)
 - **Palette:** Cream background (#FAF6EE), deep forest green primary (#1E4D3B), harvest gold accent (#C7912C)
 - **Responsive:** Mobile-first with hamburger nav, desktop horizontal tabs
+- **Bangladesh feel:** the social preview and app icons are built from a village agro-input shop scene — retailer, farmer, paddy field and the departmental seal — in bottle-green, flag red and harvest gold
 
 ## 🚀 Getting Started
 
@@ -59,23 +87,27 @@ bun run start
 ```
 pesticide_act_2018/
 ├── src/
-│   └── app/
-│       ├── layout.tsx          # Root layout with Bengali fonts
-│       ├── page.tsx            # Main 5-tab SPA
-│       └── globals.css         # Palette overrides + utility classes
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout: Bengali fonts, social metadata, icons
+│   │   ├── page.tsx            # Main 5-tab SPA
+│   │   └── globals.css         # Palette overrides + utility classes
+│   ├── components/             # UI components, learning scenes
+│   └── lib/                    # Shared utilities, db
 ├── public/
 │   ├── assets/
 │   │   ├── pesticide-act-2018.html    # Interactive act (36 sections, TTS)
-│   │   ├── Balainashok_Ain_2018_Guide.pptx  # 47-slide deck (29MB)
-│   │   ├── sections.json               # 36 sections data
-│   │   └── keys.json                   # 8 key statements
-│   └── slides/
-│       └── slide-01.png ... slide-47.png  # 47 slide images (4.7MB)
+│   │   ├── sections.json              # 36 sections data
+│   │   └── keys.json                  # 8 key statements
+│   ├── decks/                         # Training decks: comprehensive / khuchra / pictorial
+│   ├── og-image.png                   # 1200×630 social preview
+│   ├── icon-192.png, icon-512.png …   # Round badge app icons (any + maskable)
+│   ├── manifest.json                  # PWA manifest
+│   └── sw.js                          # Offline service worker
+├── scripts/                          # Icon / social preview generators
 ├── package.json
-├── tsconfig.json
 ├── next.config.ts
 ├── tailwind.config.ts
-├── deploy.sh                   # GitHub push helper script
+├── vercel.json
 └── README.md
 ```
 
@@ -91,14 +123,13 @@ pesticide_act_2018/
 | **Progress bar** | Smooth gradient bar, updates every 50ms |
 | **"চলছে" badge** | Pulsing indicator when playing |
 
-After slide 47, autoplay stops automatically with a toast notification.
+After the last slide, autoplay stops automatically with a toast notification.
 
 ## 📦 Offline Package
 
 A standalone ZIP package is available for offline use:
-- `Balainashok_Ain_2018_Offline_Package.zip` (34MB, 56 files)
-- Contains: standalone HTML app + 47 slides + PPTX + Act HTML + JSON data
-- Works without internet (except Qwen AI tab)
+- Contains: standalone HTML app + slides + PPTX + Act HTML + JSON data
+- Works without internet (except the Qwen AI tab)
 - Just extract and open `index.html`
 
 ## 🛠 Tech Stack
@@ -125,11 +156,9 @@ The Qwen AI assistant is integrated via popup window (not iframe) due to Qwen's 
 **Workflow:**
 1. Click a suggested question or type your own
 2. Question is auto-copied to clipboard
-3. Qwen chat opens in a new popup window (900×700)
+3. Qwen chat opens in a new popup window
 4. Paste with `Ctrl+V` and send
 5. Qwen responds in Bengali with legal references
-
-**Qwen URL:** `https://chat.qwen.ai/s/deploy/t_8e6f0064-5286-4512-9b2a-4b0f79c1507b`
 
 ## 📄 License
 
@@ -139,13 +168,14 @@ This project is for educational and training purposes. The Pesticide Act, 2018 i
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
 ## 📞 Contact
 
 - **Repository:** [github.com/moniruzjaman/pesticide_act_2018](https://github.com/moniruzjaman/pesticide_act_2018)
+- **Live site:** [pesticideact2018.vercel.app](https://pesticideact2018.vercel.app)
 - **Version:** Integrated Edition 2026
 
 ---
