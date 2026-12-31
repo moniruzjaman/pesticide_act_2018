@@ -35,35 +35,9 @@ import {
   MessageCircle,
   Loader2,
   WifiOff,
+  Sprout,
 } from "lucide-react";
 
-// Custom Government seal icon — Bangladesh flag inspired (green ring + red disc)
-function GovSealIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Outer green seal ring */}
-      <circle cx="12" cy="12" r="10" strokeWidth="1.6" />
-      {/* Inner thin ring */}
-      <circle cx="12" cy="12" r="8" strokeWidth="0.6" opacity="0.6" />
-      {/* Central red disc — Bangladesh flag inspired */}
-      <circle cx="12" cy="12" r="4" fill="#f42a41" stroke="none" />
-      {/* Decorative dots around ring (law/justice seal pattern) */}
-      <circle cx="12" cy="2.5" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="21.5" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="2.5" cy="12" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="21.5" cy="12" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
 
 const TOTAL_SLIDES = 47;
 
@@ -415,13 +389,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-lg bg-[#006a4e] flex items-center justify-center text-[#f7fdf9] flex-shrink-0">
-              <GovSealIcon className="w-6 h-6" />
+              <Sprout className="w-6 h-6" />
             </div>
             <div className="min-w-0">
               <h1 className="font-serif-bn font-bold text-[#004d38] text-base md:text-lg leading-tight truncate">
                 বালাইনাশক আইন, ২০১৮
               </h1>
-              <p className="text-[10px] md:text-xs text-[#5a7568] truncate">খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড</p>
+              <p className="text-[10px] md:text-xs text-[#5a7568] truncate">স্বাধীন ফিল্ড গাইড ও শেখার রিসোর্স</p>
             </div>
           </div>
 
@@ -431,6 +405,7 @@ export default function Home() {
             <TabButton id="slides" active={activeTab} onClick={setActiveTab}>স্লাইড</TabButton>
             <TabButton id="downloads" active={activeTab} onClick={setActiveTab}>ডাউনলোড</TabButton>
             <TabButton id="ai" active={activeTab} onClick={setActiveTab}>AI সহায়ক</TabButton>
+            <a href="/learning" className="rounded-md px-3 py-2 text-sm font-semibold text-[#006a4e] hover:bg-[#e6f4ed]">শিখুন</a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -468,6 +443,7 @@ export default function Home() {
             <TabButton id="slides" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>স্লাইড</TabButton>
             <TabButton id="downloads" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>ডাউনলোড</TabButton>
             <TabButton id="ai" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>AI সহায়ক</TabButton>
+            <a href="/learning" className="col-span-2 rounded-md px-3 py-2 text-center text-sm font-semibold text-[#006a4e] hover:bg-[#e6f4ed]">বালাইনাশক শেখার কেন্দ্র</a>
           </div>
         )}
       </header>
@@ -834,7 +810,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
               <span className="h-2 w-2 rounded-full bg-[#ff5368] shadow-[0_0_12px_#ff5368]" />
               কৃষি · আইন · নিরাপত্তা
             </div>
-            <p className="mb-2 text-sm font-semibold tracking-wide text-[#f5d98b]">বাংলাদেশের কৃষি ও জনস্বার্থে</p>
+            <p className="mb-2 text-sm font-semibold tracking-wide text-[#f5d98b]">স্বাধীন শিক্ষামূলক রিসোর্স</p>
             <h2 className="font-serif-bn mb-3 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               বালাইনাশক আইন, ২০১৮
             </h2>
