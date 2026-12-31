@@ -809,7 +809,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
             <span className="inline-flex shrink-0 rounded-full bg-[#f5d98b] px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#624a12]">নতুন আপডেট</span>
             <div>
               <h2 className="font-serif-bn text-lg font-bold text-[#064b38] sm:text-xl">বালাইনাশক জ্ঞান ও দক্ষতা কেন্দ্র</h2>
-              <p className="mt-1 text-sm leading-6 text-[#49665a]">ডিলার, কৃষক, সম্প্রসারণকর্মী ও শিক্ষার্থীদের জন্য বিনামূল্যের স্বেচ্ছামূলক শেখা—১০টি বিষয়, হাতে-কলমে অনুশীলন ও ছোট কুইজ।</p>
+              <p className="mt-1 text-sm leading-6 text-[#49665a]">ডিলার, কৃষক, সম্প্রসারণকর্মী ও শিক্ষার্থীদের জন্য বিনামূল্যের স্বেচ্ছামূলক শেখা—১০টি বিষয়, কুইজ এবং নতুন ডিলার-শপ সিমুলেটরে লেবেল, মজুত ও নিরাপদ যোগাযোগের অনুশীলন।</p>
               <p className="mt-1 text-xs text-[#71877c]">স্বাধীন শিক্ষামূলক রিসোর্স; DAE-এর সরকারি অ্যাপ বা আনুষ্ঠানিক প্রশিক্ষণ নয়।</p>
             </div>
           </div>
