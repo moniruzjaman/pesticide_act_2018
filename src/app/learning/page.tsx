@@ -111,7 +111,8 @@ export default function LearningHubPage() {
     });
   }, [pathway]);
 
-  const selectedModule = modules.find((item) => item.id === activeModule);\n  const selectedQuiz = activeModule ? quizBank[activeModule] : undefined;
+  const selectedModule = modules.find((item) => item.id === activeModule);
+  const selectedQuiz = activeModule ? quizBank[activeModule] : undefined;
   const progress = Math.round((completed.length / modules.length) * 100);
 
   function speak(text: string) {
