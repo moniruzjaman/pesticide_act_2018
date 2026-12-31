@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Noto_Serif_Bengali, Noto_Sans_Bengali, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -158,6 +159,7 @@ export default function RootLayout({
         style={{ fontFamily: "var(--font-sans-bn), var(--font-inter), sans-serif" }}
       >
         {children}
+        <Analytics />
         <Toaster />
         <script
           dangerouslySetInnerHTML={{
