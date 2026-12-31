@@ -79,14 +79,19 @@ export default function LearningHubPage() {
   const [audioOn, setAudioOn] = useState(false);
 
   useEffect(() => {
-    try {
-      const savedPathway = localStorage.getItem("pesticide-learning-pathway") as PathwayId | null;
-      const savedCompleted = JSON.parse(localStorage.getItem("pesticide-learning-completed") || "[]");
-      if (savedPathway && pathways.some((item) => item.id === savedPathway)) setPathway(savedPathway);
-      if (Array.isArray(savedCompleted)) setCompleted(savedCompleted.filter((id): id is string => typeof id === "string"));
-    } catch {
-      // Learning remains usable when browser storage is unavailable.
-    }
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const savedPathway = localStorage.getItem("pesticide-learning-pathway") as PathwayId | null;
+        const savedCompleted = JSON.parse(localStorage.getItem("pesticide-learning-completed") || "[]");
+        if (savedPathway && pathways.some((item) => item.id === savedPathway)) setPathway(savedPathway);
+        if (Array.isArray(savedCompleted)) setCompleted(savedCompleted.filter((id): id is string => typeof id === "string"));
+      } catch {
+        // Learning remains usable when browser storage is unavailable.
+      }
+    });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
