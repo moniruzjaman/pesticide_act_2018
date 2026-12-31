@@ -29,6 +29,20 @@ const modules = [
   { id: "records", title: "দায়িত্বশীল বিক্রয় ও নথি রাখা", time: "৮ মিনিট", tags: ["ডিলার"], description: "পণ্যের উৎস, মজুত, মেয়াদ ও গ্রাহককে সঠিক তথ্য দেওয়ার অভ্যাস।", lesson: ["পণ্য কেনার উৎস, ব্যাচ/লট, মেয়াদ ও মজুতের তথ্য নিয়মিত নথিভুক্ত রাখুন।","ক্ষতিগ্রস্ত, মেয়াদোত্তীর্ণ বা সন্দেহজনক পণ্য বিক্রির জন্য রাখবেন না; আলাদা করে উপযুক্ত কর্তৃপক্ষ/সরবরাহকারীর নির্দেশনা নিন।","কৃষকের প্রশ্নে অনুমানভিত্তিক পণ্য না দিয়ে লেবেল-সম্মত তথ্য দিন এবং অজানা সমস্যায় সম্প্রসারণ সহায়তায় পাঠান।"] },
 ];
 
+
+const quizBank: Record<string, { question: string; options: string[]; correct: number; explanation: string }> = {
+  basics: { question: "কোন তথ্যটি পণ্যের পরিচয় বুঝতে সবচেয়ে নির্ভরযোগ্য?", options: ["শুধু ব্র্যান্ডের নাম", "অনুমোদিত লেবেলের সক্রিয় উপাদান, ফর্মুলেশন ও নিবন্ধন তথ্য", "দোকানের মৌখিক দাবি"], correct: 1, explanation: "লেবেল ও যাচাইকৃত নিবন্ধন তথ্য পণ্যের পরিচয় যাচাইয়ের ভিত্তি; শুধু ব্র্যান্ডের নাম যথেষ্ট নয়।" },
+  label: { question: "লেবেলে নির্দিষ্ট ফসল বা বালাই উল্লেখ নেই। কী করবেন?", options: ["নিজের অভিজ্ঞতায় মাত্রা অনুমান", "অন্য ফসলের নির্দেশনা প্রয়োগ", "ওই ব্যবহারের পরামর্শ না দিয়ে নির্ভরযোগ্য নির্দেশনা যাচাই"], correct: 2, explanation: "লেবেলে অনুমোদিত নয় এমন ফসল, বালাই বা ব্যবহার অনুমান করে সুপারিশ করা উচিত নয়।" },
+  diagnosis: { question: "ধানের পাতায় দাগ দেখেই কি রোগ নিশ্চিত করা যায়?", options: ["না; আরও লক্ষণ, মাঠের অবস্থা ও ইতিহাস যাচাই দরকার", "হ্যাঁ; দাগ মানেই ছত্রাক", "হ্যাঁ; সঙ্গে সঙ্গে কীটনাশক দিতে হবে"], correct: 0, explanation: "একই ধরনের দাগের পেছনে একাধিক কারণ থাকতে পারে। পর্যবেক্ষণ ও প্রয়োজনমতো বিশেষজ্ঞ সহায়তা নিন।" },
+  ipm: { question: "IPM-এর ভালো প্রথম ধাপ কোনটি?", options: ["প্রতি সপ্তাহে ক্যালেন্ডার মেনে স্প্রে", "মাঠ পর্যবেক্ষণ করে বালাই ও ঝুঁকি যাচাই", "সবসময় সবচেয়ে শক্তিশালী পণ্য বেছে নেওয়া"], correct: 1, explanation: "IPM-এ পর্যবেক্ষণ, প্রতিরোধ এবং প্রয়োজনভিত্তিক সিদ্ধান্ত গুরুত্বপূর্ণ।" },
+  "safe-use": { question: "ব্যবহারের আগে কোন নির্দেশনা অগ্রাধিকার পাবে?", options: ["পাশের দোকানের পরামর্শ", "সামাজিক যোগাযোগমাধ্যমের পোস্ট", "সংশ্লিষ্ট পণ্যের অনুমোদিত লেবেল ও নিরাপত্তা নির্দেশনা"], correct: 2, explanation: "PPE, প্রয়োগ সতর্কতা, PHI ও REI-সহ লেবেলের নির্দেশনা অনুসরণ করতে হবে।" },
+  storage: { question: "বালাইনাশক কোথায় রাখা উচিত?", options: ["খাদ্য ও পশুখাদ্যের পাশে", "মূল লেবেলযুক্ত প্যাকেটে তালাবদ্ধ, শুকনো ও আলাদা স্থানে", "পানির উৎসের পাশে খোলা জায়গায়"], correct: 1, explanation: "শিশু, খাদ্য, পশুখাদ্য ও পানির উৎস থেকে আলাদা নিরাপদ সংরক্ষণ জরুরি।" },
+  resistance: { question: "IRAC, FRAC ও HRAC কী কাজে লাগে?", options: ["কার্যপদ্ধতি শ্রেণিবিন্যাস বুঝতে", "পণ্যের দাম নির্ধারণে", "মেয়াদ বাড়াতে"], correct: 0, explanation: "এগুলো যথাক্রমে কীটনাশক, ছত্রাকনাশক ও আগাছানাশকের কার্যপদ্ধতি শ্রেণিবিন্যাসে সহায়তা করে।" },
+  environment: { question: "বালাইনাশকের অবশিষ্টাংশ বা প্যাকেট কোথায় ফেলা উচিত?", options: ["পুকুর বা খালে", "ড্রেনে", "স্থানীয় অনুমোদিত সংগ্রহ ও নিষ্পত্তি নির্দেশনা অনুযায়ী"], correct: 2, explanation: "পানি ও পরিবেশ দূষণ এড়াতে খোলা জায়গা, জলাশয় বা ড্রেনে ফেলা যাবে না।" },
+  law: { question: "এই অ্যাপের আইন-সম্পর্কিত পাঠ কী হিসেবে বিবেচ্য?", options: ["সরকারি আইনি পরামর্শ ও লাইসেন্স", "প্রাথমিক সচেতনতা; সর্বশেষ সরকারি আইন/গেজেট যাচাইয়ের বিকল্প নয়", "DAE-এর আনুষ্ঠানিক সনদ"], correct: 1, explanation: "এটি সাধারণ শিক্ষামূলক পরিচিতি; কার্যকর আইন ও সরকারি নির্দেশনার জন্য মূল সরকারি প্রকাশনা দেখুন।" },
+  records: { question: "মেয়াদোত্তীর্ণ বা ক্ষতিগ্রস্ত পণ্য পাওয়া গেলে কী করবেন?", options: ["দ্রুত বিক্রি করে দিন", "নতুন লেবেল লাগিয়ে রাখুন", "বিক্রির জন্য সরিয়ে আলাদা করুন এবং সরবরাহকারী/উপযুক্ত কর্তৃপক্ষের নির্দেশনা নিন"], correct: 2, explanation: "সন্দেহজনক বা মেয়াদোত্তীর্ণ পণ্য বিক্রি করবেন না; নিরাপদ ব্যবস্থাপনার নির্দেশনা নিন।" },
+};
+
 const roleFirst: Record<PathwayId, string[]> = {
   dealer: ["label", "storage", "records", "diagnosis", "safe-use"],
   farmer: ["diagnosis", "ipm", "label", "safe-use", "environment"],
@@ -46,7 +60,7 @@ export default function LearningHubPage() {
   const [pathway, setPathway] = useState<PathwayId>("dealer");
   const [completed, setCompleted] = useState<string[]>([]);
   const [activeModule, setActiveModule] = useState<string | null>(null);
-  const [scenarioAnswer, setScenarioAnswer] = useState<string | null>(null);
+  const [scenarioAnswer, setScenarioAnswer] = useState<string | null>(null);\n  const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
   const [audioOn, setAudioOn] = useState(false);
 
   useEffect(() => {
@@ -82,7 +96,7 @@ export default function LearningHubPage() {
     });
   }, [pathway]);
 
-  const selectedModule = modules.find((item) => item.id === activeModule);
+  const selectedModule = modules.find((item) => item.id === activeModule);\n  const selectedQuiz = activeModule ? quizBank[activeModule] : undefined;
   const progress = Math.round((completed.length / modules.length) * 100);
 
   function speak(text: string) {
@@ -169,7 +183,7 @@ export default function LearningHubPage() {
                 <div className="flex items-start justify-between gap-3"><span className="rounded-lg bg-[#edf5ef] px-2.5 py-1 text-xs font-bold text-[#006a4e]">পাঠ {String(index + 1).padStart(2, "0")}</span>{completed.includes(item.id) && <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#087443]"><CheckCircle2 className="h-4 w-4" /> সম্পন্ন</span>}</div>
                 <h3 className="mt-3 text-lg font-bold text-[#164b38]">{item.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-[#587266]">{item.description}</p>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-[#71877c]">{item.time} · {item.tags.join(" · ")}</span><button onClick={() => setActiveModule(item.id)} className="inline-flex items-center gap-1 rounded-lg bg-[#006a4e] px-3 py-2 text-sm font-semibold text-white hover:bg-[#004d38]">{completed.includes(item.id) ? "আবার দেখুন" : "পাঠ শুরু করুন"} <ChevronRight className="h-4 w-4" /></button></div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-[#71877c]">{item.time} · {item.tags.join(" · ")}</span><button onClick={() => { setActiveModule(item.id); setQuizAnswer(null); }} className="inline-flex items-center gap-1 rounded-lg bg-[#006a4e] px-3 py-2 text-sm font-semibold text-white hover:bg-[#004d38]">{completed.includes(item.id) ? "আবার দেখুন" : "পাঠ শুরু করুন"} <ChevronRight className="h-4 w-4" /></button></div>
               </article>
             ))}
           </div>
@@ -180,7 +194,8 @@ export default function LearningHubPage() {
             <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-bold text-[#b08425]">শেখার পাঠ</p><h2 className="mt-1 text-2xl font-bold text-[#064b38]">{selectedModule.title}</h2></div><button onClick={() => setActiveModule(null)} className="rounded-lg border border-[#d8e8de] px-3 py-1.5 text-sm text-[#557467]">বন্ধ করুন</button></div>
             <p className="mt-4 text-sm leading-7 text-[#49665a]">{selectedModule.description} যেকোনো পণ্য ব্যবহারের ক্ষেত্রে সংশ্লিষ্ট পণ্যের অনুমোদিত লেবেল ও প্রযোজ্য নির্দেশনা অনুসরণ করুন। এই পাঠ সাধারণ সচেতনতার জন্য; নির্দিষ্ট পণ্য বা মাত্রা নির্ধারণের বিকল্প নয়।</p>
             <div className="mt-5 rounded-xl bg-[#f1f7f3] p-4"><h3 className="font-bold text-[#164b38]">এই পাঠে যা শিখবেন</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-[#49665a]">{selectedModule.lesson.map((point, index) => <li key={index}>{point}</li>)}</ul></div>
-            <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => audioOn ? stopAudio() : speak(`${selectedModule.title}। ${selectedModule.description} প্রথমে তথ্য যাচাই করুন। পণ্যের লেবেল ও নির্ভরযোগ্য উৎসের নির্দেশনা অনুসরণ করুন।`)} className="inline-flex items-center gap-2 rounded-lg border border-[#c8dfd1] px-4 py-2 text-sm font-semibold text-[#006a4e]">{audioOn ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />} {audioOn ? "অডিও বন্ধ" : "শুনুন"}</button><button onClick={() => markComplete(selectedModule.id)} className="inline-flex items-center gap-2 rounded-lg bg-[#006a4e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#004d38]"><CheckCircle2 className="h-4 w-4" /> পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন</button></div>
+            {selectedQuiz && <div className="mt-5 rounded-xl border border-[#d8e8de] p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#b08425]">নিজেকে যাচাই করুন</p><h3 className="mt-2 font-bold text-[#164b38]">{selectedQuiz.question}</h3><div className="mt-3 grid gap-2">{selectedQuiz.options.map((option, index) => <button key={option} onClick={() => setQuizAnswer(index)} aria-pressed={quizAnswer === index} className={`rounded-lg border p-3 text-left text-sm leading-6 ${quizAnswer === index ? "border-[#006a4e] bg-[#eaf5ee]" : "border-[#d8e8de] hover:bg-[#f5faf6]"}`}>{String.fromCharCode(ক.charCodeAt(0) + index)}. {option}</button>)}</div>{quizAnswer !== null && <p className={`mt-3 rounded-lg p-3 text-sm leading-6 ${quizAnswer === selectedQuiz.correct ? "bg-[#e8f5ed] text-[#175c3b]" : "bg-[#fff5e8] text-[#79511c]"}`}><strong>{quizAnswer === selectedQuiz.correct ? "সঠিক উত্তর।" : "এটি সঠিক নয়।"}</strong> {selectedQuiz.explanation}</p>}</div>}
+            <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => audioOn ? stopAudio() : speak(`${selectedModule.title}। ${selectedModule.description} প্রথমে তথ্য যাচাই করুন। পণ্যের লেবেল ও নির্ভরযোগ্য উৎসের নির্দেশনা অনুসরণ করুন।`)} className="inline-flex items-center gap-2 rounded-lg border border-[#c8dfd1] px-4 py-2 text-sm font-semibold text-[#006a4e]">{audioOn ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />} {audioOn ? "অডিও বন্ধ" : "শুনুন"}</button><button disabled={selectedQuiz ? quizAnswer !== selectedQuiz.correct : false} onClick={() => markComplete(selectedModule.id)} className="inline-flex items-center gap-2 rounded-lg bg-[#006a4e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#004d38] disabled:cursor-not-allowed disabled:opacity-40"><CheckCircle2 className="h-4 w-4" /> পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন</button></div>
             <p className="mt-3 text-xs text-[#71877c]">অডিওর জন্য আপনার ব্রাউজারের বাংলা টেক্সট-টু-স্পিচ সুবিধা ব্যবহার করা হয়; কণ্ঠের প্রাপ্যতা ডিভাইসভেদে ভিন্ন হতে পারে।</p>
           </section>
         )}
