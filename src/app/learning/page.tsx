@@ -158,6 +158,8 @@ export default function LearningHubPage() {
           <strong>গুরুত্বপূর্ণ পরিচিতি:</strong> এটি একটি স্বাধীন, স্বেচ্ছামূলক শিক্ষামূলক রিসোর্স। এটি সরকারি অ্যাপ, DAE-এর আনুষ্ঠানিক প্রশিক্ষণ, লাইসেন্সিং ব্যবস্থা বা সরকারি স্বীকৃত সনদ নয়। এখানে শেখা বা অগ্রগতি সম্পন্ন করা কোনো সরকারি যোগ্যতা বা অনুমোদন প্রদান করে না।
         </div>
 
+        <a href="/learning/dealer-simulator" className="mt-7 flex flex-col gap-3 rounded-2xl border border-[#c7dfcf] bg-white p-5 shadow-sm transition hover:border-[#006a4e] sm:flex-row sm:items-center sm:justify-between"><div><span className="inline-flex items-center gap-2 text-xs font-bold text-[#b08425]"><Store className="h-4 w-4" /> নতুন ব্যবহারিক অনুশীলন</span><h2 className="mt-1 text-xl font-bold text-[#064b38]">ডিলার-শপ সিমুলেটর</h2><p className="mt-1 text-sm leading-6 text-[#587266]">লেবেল, মজুত, মেয়াদ ও কৃষকের সঙ্গে যোগাযোগ নিয়ে চারটি পরিস্থিতিতে সিদ্ধান্ত অনুশীলন করুন।</p></div><span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#006a4e] px-4 py-2.5 text-sm font-bold text-white">অনুশীলন শুরু করুন ↗</span></a>
+
         <section className="mt-10" aria-labelledby="pathway-heading">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div><p className="text-xs font-bold uppercase tracking-wider text-[#b08425]">আপনার শেখার পথ</p><h2 id="pathway-heading" className="mt-1 text-2xl font-bold text-[#064b38]">আপনি কোন ভূমিকায় শিখছেন?</h2></div>
