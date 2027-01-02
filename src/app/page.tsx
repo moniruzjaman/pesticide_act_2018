@@ -35,35 +35,9 @@ import {
   MessageCircle,
   Loader2,
   WifiOff,
+  Sprout,
 } from "lucide-react";
 
-// Custom Government seal icon — Bangladesh flag inspired (green ring + red disc)
-function GovSealIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Outer green seal ring */}
-      <circle cx="12" cy="12" r="10" strokeWidth="1.6" />
-      {/* Inner thin ring */}
-      <circle cx="12" cy="12" r="8" strokeWidth="0.6" opacity="0.6" />
-      {/* Central red disc — Bangladesh flag inspired */}
-      <circle cx="12" cy="12" r="4" fill="#f42a41" stroke="none" />
-      {/* Decorative dots around ring (law/justice seal pattern) */}
-      <circle cx="12" cy="2.5" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="21.5" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="2.5" cy="12" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="21.5" cy="12" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
 
 const TOTAL_SLIDES = 47;
 
@@ -415,13 +389,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-lg bg-[#006a4e] flex items-center justify-center text-[#f7fdf9] flex-shrink-0">
-              <GovSealIcon className="w-6 h-6" />
+              <Sprout className="w-6 h-6" />
             </div>
             <div className="min-w-0">
               <h1 className="font-serif-bn font-bold text-[#004d38] text-base md:text-lg leading-tight truncate">
                 বালাইনাশক আইন, ২০১৮
               </h1>
-              <p className="text-[10px] md:text-xs text-[#5a7568] truncate">খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড</p>
+              <p className="text-[10px] md:text-xs text-[#5a7568] truncate">স্বাধীন ফিল্ড গাইড ও শেখার রিসোর্স</p>
             </div>
           </div>
 
@@ -431,6 +405,7 @@ export default function Home() {
             <TabButton id="slides" active={activeTab} onClick={setActiveTab}>স্লাইড</TabButton>
             <TabButton id="downloads" active={activeTab} onClick={setActiveTab}>ডাউনলোড</TabButton>
             <TabButton id="ai" active={activeTab} onClick={setActiveTab}>AI সহায়ক</TabButton>
+            <a href="/learning" className="relative rounded-md px-3 py-2 text-sm font-semibold text-[#006a4e] hover:bg-[#e6f4ed]">শিখুন <span className="ml-1 rounded-full bg-[#f5d98b] px-1.5 py-0.5 text-[9px] font-bold text-[#624a12]">নতুন</span></a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -468,6 +443,7 @@ export default function Home() {
             <TabButton id="slides" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>স্লাইড</TabButton>
             <TabButton id="downloads" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>ডাউনলোড</TabButton>
             <TabButton id="ai" active={activeTab} onClick={(t) => { setActiveTab(t); setMobileNavOpen(false); }} full>AI সহায়ক</TabButton>
+            <a href="/learning" className="col-span-2 rounded-md bg-[#e6f4ed] px-3 py-2 text-center text-sm font-bold text-[#006a4e] hover:bg-[#d6ecdf]">নতুন · বালাইনাশক শেখার কেন্দ্র ↗</a>
           </div>
         )}
       </header>
@@ -685,7 +661,7 @@ export default function Home() {
                   icon={<FileText className="w-5 h-5" />}
                   onClick={() => shareToPlatform("email")}
                 />
-                {typeof navigator !== "undefined" && navigator.share && (
+                {typeof navigator !== "undefined" && typeof navigator.share === "function" && (
                   <SharePlatformBtn
                     label="আরও..."
                     color="#006a4e"
@@ -826,6 +802,20 @@ function TabButton({ id, active, onClick, children, full }: {
 function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) => void; onChapterClick: (slideNum: number) => void }) {
   return (
     <div className="space-y-6">
+      {/* New learning hub announcement — visible on every Home/Overview visit */}
+      <a href="/learning" className="group block rounded-2xl border border-[#c7dfcf] bg-gradient-to-r from-[#e8f5ed] via-white to-[#fff8e7] p-4 shadow-sm transition hover:border-[#006a4e] hover:shadow-md sm:p-5" aria-label="নতুন বালাইনাশক জ্ঞান ও দক্ষতা কেন্দ্র খুলুন">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="inline-flex shrink-0 rounded-full bg-[#f5d98b] px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#624a12]">নতুন আপডেট</span>
+            <div>
+              <h2 className="font-serif-bn text-lg font-bold text-[#064b38] sm:text-xl">বালাইনাশক জ্ঞান ও দক্ষতা কেন্দ্র</h2>
+              <p className="mt-1 text-sm leading-6 text-[#49665a]">ডিলার, কৃষক, সম্প্রসারণকর্মী ও শিক্ষার্থীদের জন্য বিনামূল্যের স্বেচ্ছামূলক শেখা—১০টি বিষয়, কুইজ এবং নতুন ডিলার-শপ সিমুলেটরে লেবেল, মজুত ও নিরাপদ যোগাযোগের অনুশীলন।</p>
+              <p className="mt-1 text-xs text-[#71877c]">স্বাধীন শিক্ষামূলক রিসোর্স; DAE-এর সরকারি অ্যাপ বা আনুষ্ঠানিক প্রশিক্ষণ নয়।</p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#006a4e] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#004d38]">শেখা শুরু করুন ↗</span>
+        </div>
+      </a>
       {/* Immersive, content-led opening scene */}
       <Card className="learning-hero relative overflow-hidden border-0 bg-[#073d30] p-0 text-white shadow-2xl">
         <div className="grid lg:grid-cols-[1.02fr_0.98fr] min-h-[390px]">
@@ -834,7 +824,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
               <span className="h-2 w-2 rounded-full bg-[#ff5368] shadow-[0_0_12px_#ff5368]" />
               কৃষি · আইন · নিরাপত্তা
             </div>
-            <p className="mb-2 text-sm font-semibold tracking-wide text-[#f5d98b]">বাংলাদেশের কৃষি ও জনস্বার্থে</p>
+            <p className="mb-2 text-sm font-semibold tracking-wide text-[#f5d98b]">স্বাধীন শিক্ষামূলক রিসোর্স</p>
             <h2 className="font-serif-bn mb-3 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               বালাইনাশক আইন, ২০১৮
             </h2>
@@ -858,6 +848,7 @@ function OverviewTab({ onNavigate, onChapterClick }: { onNavigate: (t: TabId) =>
               <Button onClick={() => onNavigate("slides")} variant="outline" className="border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white">
                 <Presentation className="mr-2 h-4 w-4" /> দৃশ্যভিত্তিক প্রশিক্ষণ
               </Button>
+              <a href="/learning" className="inline-flex items-center rounded-md bg-[#f5d98b] px-4 py-2 text-sm font-semibold text-[#073d30] hover:bg-[#f0cd68]">শেখা শুরু করুন</a>
             </div>
           </div>
           <div className="relative min-h-[230px] lg:min-h-full">
@@ -1075,14 +1066,18 @@ function SlidesTab({ onDownload, jumpTo, onJumpConsumed }: { onDownload: (url: s
 
   // Handle jump-to from chapter click — switches to khuchra deck + sets slide
   useEffect(() => {
-    if (jumpTo && jumpTo > 0) {
+    if (!jumpTo || jumpTo <= 0) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
       // Ensure khuchra deck is selected (chapter slides map to khuchra)
       setDeckId("khuchra");
       setIdx(jumpTo);
       setPlaying(false);
       setProgress(0);
       onJumpConsumed?.();
-    }
+    });
+    return () => { cancelled = true; };
   }, [jumpTo]);
 
   // Keyboard navigation

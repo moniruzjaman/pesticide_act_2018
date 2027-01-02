@@ -6,7 +6,7 @@
 
 <h1 align="center">বালাইনাশক আইন, ২০১৮</h1>
 <p align="center"><strong>খুচরা বিক্রেতার সমন্বিত ফিল্ড গাইড</strong><br/>
-<em>Pesticide Act, 2018 (Bangladesh) — the comprehensive field guide for agro-input retailers</em></p>
+<em>Pesticide Act, 2018 (Bangladesh) — an independent field guide and voluntary learning resource for pesticide-sector stakeholders</em></p>
 
 <p align="center">
   <a href="https://pesticideact2018.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/Live_Site-pesticideact2018.vercel.app-006a4e?style=flat-square"></a>
@@ -18,7 +18,7 @@
 </p>
 
 > **সঠিক তথ্যে বিক্রি — নিরাপদ মাঠ — কৃষকের আস্থা।**
-> বাংলাদেশের গ্রামীণ কৃষি উপকরণের দোকান থেকে ধানখেত — এই গাইডটি সেই খুচরা বিক্রেতার জন্য, যিনি প্রতিদিন কৃষকের হাতে বালাইনাশক তুলে দেন। বালাইনাশক আইন ২০১৮-এর ৩৬টি ধারা, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক — সব এক জায়গায়, বাংলায়।
+> বাংলাদেশের কৃষি উপকরণ খাতের ডিলার, কৃষক, সম্প্রসারণকর্মী, শিক্ষার্থী ও অন্যান্য আগ্রহী ব্যক্তির জন্য এটি একটি স্বাধীন শিক্ষামূলক রিসোর্স। বালাইনাশক আইন ২০১৮-এর ৩৬টি ধারা, ৪৭টি স্লাইডের প্রশিক্ষণ ডেক, ডাউনলোড সেন্টার ও অফলাইন AI সহায়ক — সব এক জায়গায়, বাংলায়।
 
 ## 🎯 কার জন্য এই গাইড? (Who it is for)
 
@@ -51,7 +51,23 @@
 - **Fonts:** Noto Serif Bengali (headings), Noto Sans Bengali (body), Inter (numerals)
 - **Palette:** Cream background (#FAF6EE), deep forest green primary (#1E4D3B), harvest gold accent (#C7912C)
 - **Responsive:** Mobile-first with hamburger nav, desktop horizontal tabs
-- **Bangladesh feel:** the social preview and app icons are built from a village agro-input shop scene — retailer, farmer, paddy field and the departmental seal — in bottle-green, flag red and harvest gold
+- **Bangladesh feel:** the social preview and app icons use a village agro-input learning scene in bottle-green, flag red and harvest gold
+
+## 🌱 Voluntary Pesticide Learning Hub
+
+Open **[/learning](https://pesticideact2018.vercel.app/learning)** for the independent learning area. Learners choose a pathway, explore 10 Bangla-first topics, complete field tasks and knowledge checks, practise scenarios, and track progress locally. The Home tab and navigation link directly to the hub.
+
+### Dealer-shop simulator
+
+Open **[/learning/dealer-simulator](https://pesticideact2018.vercel.app/learning/dealer-simulator)** to practise label interpretation, stock and expiry checks, responsible farmer communication, and recordkeeping through four interactive scenarios. The sample stock is fictional and does not represent real products or legal requirements.
+
+**Downloads:** Bangla dealer shop-management and field-safety checklists are available for printing or offline use.
+
+**Status and scope:** This is an independent educational resource—not a government app, official DAE training programme, licensing system, or government-recognised certification. Learning progress does not grant a licence, qualification, or authorization. Existing legal references, slide decks, downloads, AI helper and the five-tab field guide remain available.
+
+## 📊 Admin analytics
+
+Vercel Web Analytics is enabled for the Vercel project and the app includes its page-view tracking component. Admins can open the Vercel dashboard, select `pesticide_act_2018`, then choose **Analytics** to review unique visitors, page views, popular routes, referrers, country, device, browser and operating-system breakdowns. Select the timeframe and Production environment before reviewing. The Hobby plan currently includes 50,000 events per month; check team plan and usage before relying on that allowance. Analytics is aggregate and privacy-preserving: it does not show a live list of named people, exact GPS positions, or a guaranteed real-time “who is online” view.
 
 ## 🚀 Getting Started
 
