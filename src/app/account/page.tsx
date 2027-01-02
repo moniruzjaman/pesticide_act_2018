@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent,useState } from "react";
+import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 export default function AccountPage(){
