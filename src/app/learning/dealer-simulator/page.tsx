@@ -63,6 +63,49 @@ export default function DealerSimulatorPage() {
   const [sceneMinute, setSceneMinute] = useState(9 * 60);
   const [customerReply, setCustomerReply] = useState("আমার ধানের জমিতে পাতায় দাগ দেখা যাচ্ছে। কী তথ্য আগে জানাব?");
   const [customerMood, setCustomerMood] = useState<"waiting" | "listening" | "guided">("waiting");
+  const [progressMode, setProgressMode] = useState<"loading" | "account" | "local">("loading");
+  const [progressSavedAt, setProgressSavedAt] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/learning-progress", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return response.json();
+      })
+      .then((result) => {
+        if (!active) return;
+        const data = result?.progress?.data;
+        if (data && typeof data === "object") {
+          if (Number.isInteger(data.step)) setStep(Math.max(0, Math.min(3, data.step)));
+          if (data.answers && typeof data.answers === "object") setAnswers(data.answers);
+          if (typeof data.showGuide === "boolean") setShowGuide(data.showGuide);
+          if (typeof data.guidedMode === "boolean") setGuidedMode(data.guidedMode);
+          if (typeof data.selectedBatch === "string" && stock.some((item) => item.batch === data.selectedBatch)) setSelectedBatch(data.selectedBatch);
+          if (data.stockStatus && typeof data.stockStatus === "object") setStockStatus(data.stockStatus);
+          if (typeof data.labelVerified === "boolean") setLabelVerified(data.labelVerified);
+          if (Array.isArray(data.ledger)) setLedger(data.ledger.filter((item: unknown) => typeof item === "string").slice(-100));
+          if (Number.isInteger(data.receivedSamples)) setReceivedSamples(Math.max(0, Math.min(999, data.receivedSamples)));
+        }
+        setProgressSavedAt(result?.progress?.updatedAt ?? null);
+        setProgressMode("account");
+      })
+      .catch(() => { if (active) setProgressMode("local"); });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    if (progressMode !== "account") return;
+    const timer = window.setTimeout(() => {
+      fetch("/api/learning-progress", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: { step, answers, showGuide, guidedMode, selectedBatch, stockStatus, labelVerified, ledger: ledger.slice(-100), receivedSamples } }),
+      }).then((response) => {
+        if (response.ok) setProgressSavedAt(new Date().toISOString());
+      }).catch(() => undefined);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [progressMode, step, answers, showGuide, guidedMode, selectedBatch, stockStatus, labelVerified, ledger, receivedSamples]);
+
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSceneMinute((value) => (value + 1) % (24 * 60));
@@ -107,7 +150,7 @@ export default function DealerSimulatorPage() {
     <header className="sticky top-0 z-20 border-b border-[#d4e2d7] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a href="/learning" className="inline-flex items-center gap-2 text-sm font-semibold text-[#006a4e]"><ArrowLeft className="h-4 w-4" /> শেখার কেন্দ্র</a>
-        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#668074]"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> LIVE SIMULATION</span><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {clockLabel}</span><span>কাল্পনিক দোকান</span></div>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#668074]"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> LIVE SIMULATION</span><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {clockLabel}</span><span>কাল্পনিক দোকান</span><a href="/account" className="rounded-lg border border-[#bdd2c3] px-3 py-2 font-bold text-[#006a4e]">{progressMode === "account" ? "অ্যাকাউন্টে সংরক্ষিত" : "সাইন ইন / অ্যাকাউন্ট"}</a></div>
       </div>
     </header>
 
@@ -193,7 +236,8 @@ export default function DealerSimulatorPage() {
                 <button type="button" onClick={() => respondToCustomer("শুধু ছবি দেখে রোগ নিশ্চিত নয়। প্রয়োজনীয় তথ্যসহ স্থানীয় কৃষি সম্প্রসারণ সহায়তা নিন; অনুমান করে স্প্রে করবেন না।", "guided")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">৩ · নিরাপদ পরবর্তী পদক্ষেপ</button>
               </div>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <p className="mt-2 text-[11px] text-[#71877c]" aria-live="polite">{progressMode === "loading" ? "অগ্রগতি যাচাই হচ্ছে…" : progressMode === "account" ? `অ্যাকাউন্টে স্বয়ংক্রিয়ভাবে সংরক্ষিত${progressSavedAt ? ` · সর্বশেষ ${new Date(progressSavedAt).toLocaleTimeString()}` : ""}` : "অতিথি হিসেবে অনুশীলন চলছে। অন্য ডিভাইসে অগ্রগতি নিতে সাইন ইন করুন।"}</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
               {stock.map((item) => <button key={item.batch} type="button" onClick={() => { setSelectedBatch(item.batch); setInspected(true); }} aria-pressed={selectedBatch === item.batch} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${selectedBatch === item.batch ? "ring-2 ring-[#006a4e]" : ""} ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{stockStatus[item.batch] === "quarantine" ? "কোয়ারেন্টাইন" : stockStatus[item.batch] === "simulated-sold" ? "নমুনা লেনদেন সম্পন্ন" : item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="inline-flex items-center gap-2 font-bold text-[#315c42]"><Activity className="h-4 w-4 text-[#006a4e]" /> দোকানের দৃশ্য · {stations[step].label}</span><span className="inline-flex items-center gap-1 text-[#668074]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> সিমুলেশন সময় {clockLabel} · বাস্তব লেনদেন নয়</span></div>
