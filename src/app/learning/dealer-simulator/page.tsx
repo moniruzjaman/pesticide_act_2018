@@ -52,12 +52,40 @@ export default function DealerSimulatorPage() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [inspected, setInspected] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [selectedBatch, setSelectedBatch] = useState<string>("DEMO-A01");
+  const [stockStatus, setStockStatus] = useState<Record<string, "saleable" | "quarantine" | "simulated-sold">>({
+    "DEMO-A01": "saleable", "DEMO-B02": "saleable", "DEMO-C03": "saleable",
+  });
+  const [labelVerified, setLabelVerified] = useState(false);
+  const [ledger, setLedger] = useState<string[]>(["দোকান খোলা হয়েছে · প্রশিক্ষণ সেশন শুরু"]);
+  const [receivedSamples, setReceivedSamples] = useState(0);
+  const selectedStock = stock.find((item) => item.batch === selectedBatch) ?? stock[0];
+  const selectedStatus = stockStatus[selectedBatch];
   const stage = stages[step];
   const chosen = stage.choices.find((choice) => choice.id === answers[step]);
   const score = useMemo(() => stages.reduce((sum, item, index) => sum + (item.choices.find((choice) => choice.id === answers[index])?.correct ? 1 : 0), 0), [answers]);
   const finished = stages.every((_, index) => Boolean(answers[index]));
   const goNext = () => { if (step < stages.length - 1) { setStep((value) => value + 1); setInspected(false); } };
-  const restart = () => { setStep(0); setAnswers({}); setInspected(false); setShowGuide(false); };
+  const restart = () => {
+    setStep(0); setAnswers({}); setInspected(false); setShowGuide(false);
+    setSelectedBatch("DEMO-A01");
+    setStockStatus({ "DEMO-A01": "saleable", "DEMO-B02": "saleable", "DEMO-C03": "saleable" });
+    setLabelVerified(false); setLedger(["দোকান খোলা হয়েছে · প্রশিক্ষণ সেশন শুরু"]); setReceivedSamples(0);
+  };
+  const quarantineSelected = () => {
+    if (selectedStock.status === "sealed" && selectedStatus !== "simulated-sold") return;
+    setStockStatus((current) => ({ ...current, [selectedBatch]: "quarantine" }));
+    setLedger((current) => [...current, `${selectedStock.name} (${selectedBatch}) · কোয়ারেন্টাইনে স্থানান্তর`]);
+  };
+  const completeSampleTransaction = () => {
+    if (selectedStock.status !== "sealed" || !labelVerified || selectedStatus !== "saleable") return;
+    setStockStatus((current) => ({ ...current, [selectedBatch]: "simulated-sold" }));
+    setLedger((current) => [...current, `${selectedStock.name} · কাল্পনিক প্রশিক্ষণ লেনদেন সম্পন্ন`]);
+  };
+  const receiveSample = () => {
+    setReceivedSamples((value) => value + 1);
+    setLedger((current) => [...current, "একটি কাল্পনিক ডেমো ডেলিভারি গ্রহণ ও নথিভুক্ত"]);
+  };
 
   return <main className="min-h-screen bg-[#edf3ee] text-[#173d30]">
     <header className="sticky top-0 z-20 border-b border-[#d4e2d7] bg-white/95 backdrop-blur">
@@ -76,13 +104,21 @@ export default function DealerSimulatorPage() {
         </div>
       </section>
 
+      <section className="mt-5 rounded-2xl border border-[#c7dfcf] bg-white p-4 shadow-sm sm:p-5" aria-label="ধাপে ধাপে নির্দেশনা">
+        <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-extrabold text-[#a17b2c]">শুরু করার নির্দেশনা</p><h2 className="mt-1 text-lg font-black text-[#164b38]">গাইডেড শপ-ওয়াক</h2></div><button type="button" onClick={() => setShowGuide((value) => !value)} className="rounded-lg border border-[#bdd2c3] px-3 py-2 text-xs font-bold text-[#17603d]">{showGuide ? "গাইড বন্ধ" : "গাইড চালু"}</button></div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-4">
+          {["নমুনা প্যাকেট নির্বাচন করুন","লেবেল ও মেয়াদ পরীক্ষা করুন","ত্রুটিপূর্ণ পণ্য আলাদা করুন","নথি ও কার্যক্রম খাতা পর্যালোচনা করুন"].map((instruction,index)=><div key={instruction} className={`rounded-xl p-3 ${showGuide ? "bg-[#eaf5ed]" : "bg-[#f3f7f4]"}`}><span className="text-[10px] font-black text-[#a17b2c]">ধাপ ০{index+1}</span><p className="mt-1 text-xs font-bold leading-5 text-[#315c42]">{instruction}</p></div>)}
+        </div>
+        <p className="mt-3 text-xs leading-5 text-[#587266]">{showGuide ? "গাইড চালু আছে: প্রতিটি স্টেশনে দৃশ্যের বস্তু নির্বাচন করুন, কাজটি সম্পন্ন করুন এবং ডান পাশের সিদ্ধান্ত-কার্ডে অনুশীলন করুন।" : "গাইড চালু করলে ধাপগুলো অনুসরণ করুন; চাইলে সরাসরি অনুশীলনও করতে পারেন।"}</p>
+      </section>
+
       <section className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="সিমুলেশন স্টেশন">
         {stations.map((station, index) => { const Icon = station.icon; return <button key={station.label} type="button" onClick={() => { setStep(index); setInspected(false); }} className={`rounded-2xl border p-3 text-left transition sm:p-4 ${step === index ? "border-[#006a4e] bg-[#dceee2] shadow-sm ring-2 ring-[#006a4e]/10" : "border-[#d7e3d9] bg-white hover:border-[#9bbba6]"}`} aria-current={step === index ? "step" : undefined}><span className="flex items-center justify-between"><Icon className="h-5 w-5 text-[#006a4e]" />{answers[index] && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}</span><span className="mt-3 block text-sm font-bold">{station.label}</span><span className="mt-1 block text-[11px] text-[#708579]">{station.hint}</span></button>; })}
       </section>
 
       <section className="mt-5 grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="overflow-hidden rounded-[1.75rem] border border-[#d5e1d7] bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#e4ece6] px-5 py-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a17b2c]">Virtual shop floor</p><h2 className="mt-1 text-lg font-extrabold">আপনার দোকান · {stations[step].label}</h2></div><span className="rounded-full bg-[#edf5ef] px-3 py-1 text-xs font-bold text-[#39704f]">লাইভ সিমুলেশন</span></div>
+          <div className="flex items-center justify-between border-b border-[#e4ece6] px-5 py-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a17b2c]">Virtual shop floor</p><h2 className="mt-1 text-lg font-extrabold">আপনার দোকান · {stations[step].label}</h2></div><span className="rounded-full bg-[#edf5ef] px-3 py-1 text-xs font-bold text-[#39704f]">ইন্টারঅ্যাকটিভ সিমুলেশন</span></div>
           <div className="relative min-h-[390px] overflow-hidden bg-[#dce8df] p-3 sm:p-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,#fff9e8_0,transparent_32%),linear-gradient(180deg,#dce8df_0%,#c8d9cc_100%)]" />
             <div className="relative overflow-hidden rounded-2xl border-[5px] border-[#8a6544] bg-[#f4ead6] shadow-[0_12px_30px_rgba(36,62,43,.18)]">
@@ -133,13 +169,35 @@ export default function DealerSimulatorPage() {
               </svg>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2">
-              {stock.map((item) => <button key={item.batch} type="button" onClick={() => setInspected(true)} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
+              {stock.map((item) => <button key={item.batch} type="button" onClick={() => { setSelectedBatch(item.batch); setInspected(true); }} aria-pressed={selectedBatch === item.batch} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${selectedBatch === item.batch ? "ring-2 ring-[#006a4e]" : ""} ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{stockStatus[item.batch] === "quarantine" ? "কোয়ারেন্টাইন" : stockStatus[item.batch] === "simulated-sold" ? "নমুনা লেনদেন সম্পন্ন" : item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="font-bold text-[#315c42]">দোকানের দৃশ্য · {stations[step].label}</span><span className="text-[#668074]">নমুনা পরিবেশ · বাস্তব লেনদেন নয়</span></div>
           </div>
           <div className="border-t border-[#e4ece6] bg-[#fbfdfb] p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-[#a17b2c]">দৃশ্যের পরিস্থিতি</p><p className="mt-1 text-sm font-semibold text-[#244e38]">{stage.scene}</p></div><button type="button" onClick={() => setInspected((value) => !value)} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#bdd2c3] bg-white px-3 py-2 text-xs font-bold text-[#17603d]"><Eye className="h-4 w-4" /> {inspected ? "তথ্য লুকান" : "বিস্তারিত পরীক্ষা"}</button></div>
             {inspected && <div className="mt-3 grid gap-2 rounded-xl border border-[#d7e6da] bg-[#f0f7f2] p-3 sm:grid-cols-3">{stock.map((item) => <div key={item.batch} className="text-xs"><strong className="block">{item.name}</strong><span className="mt-1 block text-[#60796a]">{item.batch} · {item.expiry}</span><span className="mt-1 block text-[#39704f]">{item.note}</span></div>)}</div>}
           </div>
+          <section className="border-t border-[#e4ece6] bg-[#f7faf7] p-4 sm:p-5" aria-label="ইন্টারঅ্যাকটিভ দোকান পরিচালনা">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div><p className="text-xs font-extrabold text-[#a17b2c]">ইন্টারঅ্যাকটিভ কাজের জায়গা</p><h3 className="mt-1 text-lg font-black text-[#164b38]">নমুনা পণ্য পরিচালনা</h3></div>
+              <span className="rounded-full bg-[#e4f1e8] px-3 py-1 text-xs font-bold text-[#286444]">সব তথ্য কাল্পনিক</span>
+            </div>
+            <div className="mt-3 rounded-xl border border-[#d8e8de] bg-white p-3">
+              <p className="text-sm font-extrabold text-[#164b38]">{selectedStock.name} · {selectedStock.batch}</p>
+              <p className="mt-1 text-xs leading-5 text-[#587266]">মেয়াদ: {selectedStock.expiry} · {selectedStock.note}</p>
+              <p className="mt-2 text-xs font-bold text-[#006a4e]">বর্তমান অবস্থা: {selectedStatus === "quarantine" ? "বিক্রয় থেকে আলাদা / কোয়ারেন্টাইন" : selectedStatus === "simulated-sold" ? "কাল্পনিক অনুশীলনী লেনদেন সম্পন্ন" : "নমুনা স্টক"}</p>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {selectedStock.status !== "sealed" && selectedStatus !== "quarantine" && <button type="button" onClick={quarantineSelected} className="rounded-lg bg-[#9b542e] px-3 py-2 text-xs font-bold text-white">কোয়ারেন্টাইনে নিন</button>}
+              {selectedStock.status === "sealed" && <button type="button" onClick={() => { setLabelVerified(true); setLedger((current) => [...current, "নমুনা A-এর লেবেল যাচাই অনুশীলন সম্পন্ন"]); }} className="rounded-lg border border-[#a9cbb3] bg-[#eaf5ed] px-3 py-2 text-xs font-bold text-[#17603d]">{labelVerified ? "লেবেল যাচাই সম্পন্ন" : "লেবেল যাচাই সম্পন্ন করুন"}</button>}
+              {selectedStock.status === "sealed" && <button type="button" disabled={!labelVerified || selectedStatus !== "saleable"} onClick={completeSampleTransaction} className="rounded-lg bg-[#006a4e] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">নমুনা লেনদেন সম্পন্ন</button>}
+              <button type="button" onClick={receiveSample} className="rounded-lg border border-[#cdddcf] bg-white px-3 py-2 text-xs font-bold text-[#42634d]">ডেমো ডেলিভারি গ্রহণ</button>
+            </div>
+            <p className="mt-2 text-[11px] leading-5 text-[#71877c]">কোনো বাস্তব পণ্য বিক্রি বা সুপারিশ হয় না। “লেনদেন” কেবল শেখার জন্য কাল্পনিক রেকর্ড তৈরি করে।</p>
+            <div className="mt-4 rounded-xl border border-[#d8e8de] bg-white p-3">
+              <div className="flex items-center justify-between gap-2"><strong className="text-xs text-[#164b38]">দোকানের কার্যক্রম খাতা</strong><span className="text-[10px] text-[#71877c]">{ledger.length}টি রেকর্ড · {receivedSamples}টি ডেমো ডেলিভারি</span></div>
+              <ol className="mt-2 max-h-32 space-y-1 overflow-y-auto text-xs leading-5 text-[#587266]">{ledger.slice().reverse().map((entry, index) => <li key={`${entry}-${index}`} className="border-b border-[#eef3ef] pb-1">{entry}</li>)}</ol>
+            </div>
+          </section>
         </div>
 
         <div className="rounded-[1.75rem] border border-[#d5e1d7] bg-white p-5 shadow-sm sm:p-6">
