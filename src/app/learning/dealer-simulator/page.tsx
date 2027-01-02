@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, BookOpen, CheckCircle2, ClipboardCheck, ClipboardList,
   FileText, Leaf, Package, PackageCheck, RotateCcw, ShieldCheck,
   ShoppingBag, Store, UserRound, Warehouse, AlertTriangle, Eye,
-  ChevronRight, ScanSearch, BadgeCheck,
+  ChevronRight, ScanSearch, BadgeCheck, Clock3, MessageCircle, Activity,
 } from "lucide-react";
 
 type Choice = { id: string; label: string; correct: boolean; feedback: string };
@@ -60,6 +60,21 @@ export default function DealerSimulatorPage() {
   const [labelVerified, setLabelVerified] = useState(false);
   const [ledger, setLedger] = useState<string[]>(["দোকান খোলা হয়েছে · প্রশিক্ষণ সেশন শুরু"]);
   const [receivedSamples, setReceivedSamples] = useState(0);
+  const [sceneMinute, setSceneMinute] = useState(9 * 60);
+  const [customerReply, setCustomerReply] = useState("আমার ধানের জমিতে পাতায় দাগ দেখা যাচ্ছে। কী তথ্য আগে জানাব?");
+  const [customerMood, setCustomerMood] = useState<"waiting" | "listening" | "guided">("waiting");
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSceneMinute((value) => (value + 1) % (24 * 60));
+    }, 12000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const clockLabel = `${String(Math.floor(sceneMinute / 60)).padStart(2, "0")}:${String(sceneMinute % 60).padStart(2, "0")}`;
+  const respondToCustomer = (reply: string, mood: "listening" | "guided") => {
+    setCustomerReply(reply);
+    setCustomerMood(mood);
+    setLedger((current) => [...current, `কৃষক কাউন্টার · ${reply}`]);
+  };
   const selectedStock = stock.find((item) => item.batch === selectedBatch) ?? stock[0];
   const selectedStatus = stockStatus[selectedBatch];
   const stage = stages[step];
@@ -92,7 +107,7 @@ export default function DealerSimulatorPage() {
     <header className="sticky top-0 z-20 border-b border-[#d4e2d7] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a href="/learning" className="inline-flex items-center gap-2 text-sm font-semibold text-[#006a4e]"><ArrowLeft className="h-4 w-4" /> শেখার কেন্দ্র</a>
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#668074]"><span className="h-2 w-2 rounded-full bg-emerald-500" /> প্রশিক্ষণ মোড · কাল্পনিক দোকান</div>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#668074]"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> LIVE SIMULATION</span><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {clockLabel}</span><span>কাল্পনিক দোকান</span></div>
       </div>
     </header>
 
@@ -169,10 +184,19 @@ export default function DealerSimulatorPage() {
                 <rect x="735" y="290" width="135" height="130" rx="8" fill="#e6d6b7" stroke="#8a6544" strokeWidth="5"/><text x="802" y="320" fill="#315c42" fontSize="14" textAnchor="middle" fontWeight="800">নিরাপত্তা</text><path d="M758 340H846M758 354H846M758 368H832" stroke="#8a6544" strokeWidth="4"/>
               </svg>
             </div>
+            <div className="mt-3 rounded-xl border border-[#b8d2c0] bg-white/95 p-3 shadow-sm" aria-live="polite">
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="inline-flex items-center gap-2 text-xs font-black text-[#164b38]"><MessageCircle className="h-4 w-4" /> কৃষক কাউন্টার · সরাসরি কথোপকথন</span><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${customerMood === "guided" ? "bg-[#e5f3e9] text-[#17603d]" : customerMood === "listening" ? "bg-[#fff2dc] text-[#8b5b19]" : "bg-[#edf2ee] text-[#60796a]"}`}>{customerMood === "guided" ? "পরবর্তী ধাপ বোঝানো হয়েছে" : customerMood === "listening" ? "তথ্য সংগ্রহ চলছে" : "কৃষক অপেক্ষায়"}</span></div>
+              <p className="mt-2 text-sm font-semibold leading-6 text-[#315c42]">{customerReply}</p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                <button type="button" onClick={() => respondToCustomer("ফসলের বয়স, লক্ষণ প্রথম কবে দেখা গেছে, কত গাছে ছড়িয়েছে এবং মাঠের ছবি দিন—আগে প্রেক্ষাপট বুঝি।", "listening")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">১ · মাঠের তথ্য জানতে চাই</button>
+                <button type="button" onClick={() => respondToCustomer("পণ্য নিয়ে আলোচনার আগে মূল প্যাকেটের অনুমোদিত লেবেল, নিবন্ধন, মেয়াদ ও সতর্কতা মিলিয়ে দেখছি।", "guided")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">২ · লেবেল যাচাই করি</button>
+                <button type="button" onClick={() => respondToCustomer("শুধু ছবি দেখে রোগ নিশ্চিত নয়। প্রয়োজনীয় তথ্যসহ স্থানীয় কৃষি সম্প্রসারণ সহায়তা নিন; অনুমান করে স্প্রে করবেন না।", "guided")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">৩ · নিরাপদ পরবর্তী পদক্ষেপ</button>
+              </div>
+            </div>
             <div className="mt-3 grid grid-cols-3 gap-2">
               {stock.map((item) => <button key={item.batch} type="button" onClick={() => { setSelectedBatch(item.batch); setInspected(true); }} aria-pressed={selectedBatch === item.batch} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${selectedBatch === item.batch ? "ring-2 ring-[#006a4e]" : ""} ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{stockStatus[item.batch] === "quarantine" ? "কোয়ারেন্টাইন" : stockStatus[item.batch] === "simulated-sold" ? "নমুনা লেনদেন সম্পন্ন" : item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="font-bold text-[#315c42]">দোকানের দৃশ্য · {stations[step].label}</span><span className="text-[#668074]">নমুনা পরিবেশ · বাস্তব লেনদেন নয়</span></div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="inline-flex items-center gap-2 font-bold text-[#315c42]"><Activity className="h-4 w-4 text-[#006a4e]" /> দোকানের দৃশ্য · {stations[step].label}</span><span className="inline-flex items-center gap-1 text-[#668074]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> সিমুলেশন সময় {clockLabel} · বাস্তব লেনদেন নয়</span></div>
           </div>
           <div className="border-t border-[#e4ece6] bg-[#fbfdfb] p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-[#a17b2c]">দৃশ্যের পরিস্থিতি</p><p className="mt-1 text-sm font-semibold text-[#244e38]">{stage.scene}</p></div><button type="button" onClick={() => setInspected((value) => !value)} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#bdd2c3] bg-white px-3 py-2 text-xs font-bold text-[#17603d]"><Eye className="h-4 w-4" /> {inspected ? "তথ্য লুকান" : "বিস্তারিত পরীক্ষা"}</button></div>
             {inspected && <div className="mt-3 grid gap-2 rounded-xl border border-[#d7e6da] bg-[#f0f7f2] p-3 sm:grid-cols-3">{stock.map((item) => <div key={item.batch} className="text-xs"><strong className="block">{item.name}</strong><span className="mt-1 block text-[#60796a]">{item.batch} · {item.expiry}</span><span className="mt-1 block text-[#39704f]">{item.note}</span></div>)}</div>}
