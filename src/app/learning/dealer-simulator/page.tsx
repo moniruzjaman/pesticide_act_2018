@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { signOut } from "next-auth/react";
 import {
   ArrowLeft, BookOpen, CheckCircle2, ClipboardCheck, ClipboardList,
   FileText, Leaf, Package, PackageCheck, RotateCcw, ShieldCheck,
   ShoppingBag, Store, UserRound, Warehouse, AlertTriangle, Eye,
-  ChevronRight, ScanSearch, BadgeCheck,
+  ChevronRight, ScanSearch, BadgeCheck, Clock3, MessageCircle, Activity,
 } from "lucide-react";
 
 type Choice = { id: string; label: string; correct: boolean; feedback: string };
@@ -52,18 +53,108 @@ export default function DealerSimulatorPage() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [inspected, setInspected] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [guidedMode, setGuidedMode] = useState(true);
+  const [selectedBatch, setSelectedBatch] = useState<string>("DEMO-A01");
+  const [stockStatus, setStockStatus] = useState<Record<string, "saleable" | "quarantine" | "simulated-sold">>({
+    "DEMO-A01": "saleable", "DEMO-B02": "saleable", "DEMO-C03": "saleable",
+  });
+  const [labelVerified, setLabelVerified] = useState(false);
+  const [ledger, setLedger] = useState<string[]>(["দোকান খোলা হয়েছে · প্রশিক্ষণ সেশন শুরু"]);
+  const [receivedSamples, setReceivedSamples] = useState(0);
+  const [sceneMinute, setSceneMinute] = useState(9 * 60);
+  const [customerReply, setCustomerReply] = useState("আমার ধানের জমিতে পাতায় দাগ দেখা যাচ্ছে। কী তথ্য আগে জানাব?");
+  const [customerMood, setCustomerMood] = useState<"waiting" | "listening" | "guided">("waiting");
+  const [progressMode, setProgressMode] = useState<"loading" | "account" | "local">("loading");
+  const [progressSavedAt, setProgressSavedAt] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/learning-progress", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) {
+          if (active) setProgressMode("local");
+          return null;
+        }
+        return response.json();
+      })
+      .then((result) => {
+        if (!active || !result) return;
+        const data = result?.progress?.data;
+        if (data && typeof data === "object") {
+          if (Number.isInteger(data.step)) setStep(Math.max(0, Math.min(3, data.step)));
+          if (data.answers && typeof data.answers === "object") setAnswers(data.answers);
+          if (typeof data.showGuide === "boolean") setShowGuide(data.showGuide);
+          if (typeof data.guidedMode === "boolean") setGuidedMode(data.guidedMode);
+          if (typeof data.selectedBatch === "string" && stock.some((item) => item.batch === data.selectedBatch)) setSelectedBatch(data.selectedBatch);
+          if (data.stockStatus && typeof data.stockStatus === "object") setStockStatus(data.stockStatus);
+          if (typeof data.labelVerified === "boolean") setLabelVerified(data.labelVerified);
+          if (Array.isArray(data.ledger)) setLedger(data.ledger.filter((item: unknown) => typeof item === "string").slice(-100));
+          if (Number.isInteger(data.receivedSamples)) setReceivedSamples(Math.max(0, Math.min(999, data.receivedSamples)));
+        }
+        setProgressSavedAt(result?.progress?.updatedAt ?? null);
+        setProgressMode("account");
+      })
+      .catch(() => { if (active) setProgressMode("local"); });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    if (progressMode !== "account") return;
+    const timer = window.setTimeout(() => {
+      fetch("/api/learning-progress", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: { step, answers, showGuide, guidedMode, selectedBatch, stockStatus, labelVerified, ledger: ledger.slice(-100), receivedSamples } }),
+      }).then((response) => {
+        if (response.ok) setProgressSavedAt(new Date().toISOString());
+      }).catch(() => undefined);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [progressMode, step, answers, showGuide, guidedMode, selectedBatch, stockStatus, labelVerified, ledger, receivedSamples]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSceneMinute((value) => (value + 1) % (24 * 60));
+    }, 12000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const clockLabel = `${String(Math.floor(sceneMinute / 60)).padStart(2, "0")}:${String(sceneMinute % 60).padStart(2, "0")}`;
+  const respondToCustomer = (reply: string, mood: "listening" | "guided") => {
+    setCustomerReply(reply);
+    setCustomerMood(mood);
+    setLedger((current) => [...current, `কৃষক কাউন্টার · ${reply}`]);
+  };
+  const selectedStock = stock.find((item) => item.batch === selectedBatch) ?? stock[0];
+  const selectedStatus = stockStatus[selectedBatch];
   const stage = stages[step];
   const chosen = stage.choices.find((choice) => choice.id === answers[step]);
   const score = useMemo(() => stages.reduce((sum, item, index) => sum + (item.choices.find((choice) => choice.id === answers[index])?.correct ? 1 : 0), 0), [answers]);
   const finished = stages.every((_, index) => Boolean(answers[index]));
   const goNext = () => { if (step < stages.length - 1) { setStep((value) => value + 1); setInspected(false); } };
-  const restart = () => { setStep(0); setAnswers({}); setInspected(false); setShowGuide(false); };
+  const restart = () => {
+    setStep(0); setAnswers({}); setInspected(false); setShowGuide(false); setGuidedMode(true);
+    setSelectedBatch("DEMO-A01");
+    setStockStatus({ "DEMO-A01": "saleable", "DEMO-B02": "saleable", "DEMO-C03": "saleable" });
+    setLabelVerified(false); setLedger(["দোকান খোলা হয়েছে · প্রশিক্ষণ সেশন শুরু"]); setReceivedSamples(0);
+  };
+  const quarantineSelected = () => {
+    if (selectedStock.status === "sealed" && selectedStatus !== "simulated-sold") return;
+    setStockStatus((current) => ({ ...current, [selectedBatch]: "quarantine" }));
+    setLedger((current) => [...current, `${selectedStock.name} (${selectedBatch}) · কোয়ারেন্টাইনে স্থানান্তর`]);
+  };
+  const completeSampleTransaction = () => {
+    if (selectedStock.status !== "sealed" || !labelVerified || selectedStatus !== "saleable") return;
+    setStockStatus((current) => ({ ...current, [selectedBatch]: "simulated-sold" }));
+    setLedger((current) => [...current, `${selectedStock.name} · কাল্পনিক প্রশিক্ষণ লেনদেন সম্পন্ন`]);
+  };
+  const receiveSample = () => {
+    setReceivedSamples((value) => value + 1);
+    setLedger((current) => [...current, "একটি কাল্পনিক ডেমো ডেলিভারি গ্রহণ ও নথিভুক্ত"]);
+  };
 
   return <main className="min-h-screen bg-[#edf3ee] text-[#173d30]">
     <header className="sticky top-0 z-20 border-b border-[#d4e2d7] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a href="/learning" className="inline-flex items-center gap-2 text-sm font-semibold text-[#006a4e]"><ArrowLeft className="h-4 w-4" /> শেখার কেন্দ্র</a>
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#668074]"><span className="h-2 w-2 rounded-full bg-emerald-500" /> প্রশিক্ষণ মোড · কাল্পনিক দোকান</div>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#668074]"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> LIVE SIMULATION</span><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {clockLabel}</span><span>কাল্পনিক দোকান</span>{progressMode === "account" ? <button type="button" onClick={() => signOut({ callbackUrl: "/account" })} className="rounded-lg border border-[#bdd2c3] px-3 py-2 font-bold text-[#006a4e]">সংরক্ষিত · সাইন আউট</button> : <a href="/account" className="rounded-lg border border-[#bdd2c3] px-3 py-2 font-bold text-[#006a4e]">সাইন ইন / অ্যাকাউন্ট</a>}</div>
       </div>
     </header>
 
@@ -76,13 +167,21 @@ export default function DealerSimulatorPage() {
         </div>
       </section>
 
+      <section className="mt-5 rounded-2xl border border-[#c7dfcf] bg-white p-4 shadow-sm sm:p-5" aria-label="ধাপে ধাপে নির্দেশনা">
+        <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-extrabold text-[#a17b2c]">শুরু করার নির্দেশনা</p><h2 className="mt-1 text-lg font-black text-[#164b38]">গাইডেড শপ-ওয়াক</h2></div><button type="button" onClick={() => setGuidedMode((value) => !value)} className="rounded-lg border border-[#bdd2c3] px-3 py-2 text-xs font-bold text-[#17603d]">{guidedMode ? "গাইড বন্ধ" : "গাইড চালু"}</button></div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-4">
+          {["নমুনা প্যাকেট নির্বাচন করুন","লেবেল ও মেয়াদ পরীক্ষা করুন","ত্রুটিপূর্ণ পণ্য আলাদা করুন","নথি ও কার্যক্রম খাতা পর্যালোচনা করুন"].map((instruction,index)=><div key={instruction} className={`rounded-xl p-3 ${guidedMode ? "bg-[#eaf5ed]" : "bg-[#f3f7f4]"}`}><span className="text-[10px] font-black text-[#a17b2c]">ধাপ ০{index+1}</span><p className="mt-1 text-xs font-bold leading-5 text-[#315c42]">{instruction}</p></div>)}
+        </div>
+        <p className="mt-3 text-xs leading-5 text-[#587266]">{guidedMode ? "গাইড চালু আছে: প্রতিটি স্টেশনে দৃশ্যের বস্তু নির্বাচন করুন, কাজটি সম্পন্ন করুন এবং ডান পাশের সিদ্ধান্ত-কার্ডে অনুশীলন করুন।" : "গাইড চালু করলে ধাপগুলো অনুসরণ করুন; চাইলে সরাসরি অনুশীলনও করতে পারেন।"}</p>
+      </section>
+
       <section className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="সিমুলেশন স্টেশন">
         {stations.map((station, index) => { const Icon = station.icon; return <button key={station.label} type="button" onClick={() => { setStep(index); setInspected(false); }} className={`rounded-2xl border p-3 text-left transition sm:p-4 ${step === index ? "border-[#006a4e] bg-[#dceee2] shadow-sm ring-2 ring-[#006a4e]/10" : "border-[#d7e3d9] bg-white hover:border-[#9bbba6]"}`} aria-current={step === index ? "step" : undefined}><span className="flex items-center justify-between"><Icon className="h-5 w-5 text-[#006a4e]" />{answers[index] && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}</span><span className="mt-3 block text-sm font-bold">{station.label}</span><span className="mt-1 block text-[11px] text-[#708579]">{station.hint}</span></button>; })}
       </section>
 
       <section className="mt-5 grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="overflow-hidden rounded-[1.75rem] border border-[#d5e1d7] bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#e4ece6] px-5 py-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a17b2c]">Virtual shop floor</p><h2 className="mt-1 text-lg font-extrabold">আপনার দোকান · {stations[step].label}</h2></div><span className="rounded-full bg-[#edf5ef] px-3 py-1 text-xs font-bold text-[#39704f]">লাইভ সিমুলেশন</span></div>
+          <div className="flex items-center justify-between border-b border-[#e4ece6] px-5 py-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a17b2c]">Virtual shop floor</p><h2 className="mt-1 text-lg font-extrabold">আপনার দোকান · {stations[step].label}</h2></div><span className="rounded-full bg-[#edf5ef] px-3 py-1 text-xs font-bold text-[#39704f]">ইন্টারঅ্যাকটিভ সিমুলেশন</span></div>
           <div className="relative min-h-[390px] overflow-hidden bg-[#dce8df] p-3 sm:p-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,#fff9e8_0,transparent_32%),linear-gradient(180deg,#dce8df_0%,#c8d9cc_100%)]" />
             <div className="relative overflow-hidden rounded-2xl border-[5px] border-[#8a6544] bg-[#f4ead6] shadow-[0_12px_30px_rgba(36,62,43,.18)]">
@@ -107,7 +206,7 @@ export default function DealerSimulatorPage() {
                   <rect x="360" y="99" width="48" height="35" rx="5" fill="#f3f0df"/><rect x="423" y="99" width="48" height="35" rx="5" fill="#d6e8d8"/><rect x="486" y="99" width="48" height="35" rx="5" fill="#f0d59a"/><rect x="549" y="99" width="48" height="35" rx="5" fill="#d8e6ed"/>
                   <rect x="360" y="149" width="48" height="35" rx="5" fill="#d8e6ed"/><rect x="423" y="149" width="48" height="35" rx="5" fill="#f3f0df"/><rect x="486" y="149" width="48" height="35" rx="5" fill="#d6e8d8"/><rect x="549" y="149" width="48" height="35" rx="5" fill="#f0d59a"/>
                 </g>
-                <g transform="translate(685 82)">
+                <g transform="translate(685 82)" role="button" tabIndex={0} aria-label="দোকান কর্মীর সঙ্গে কথা বলুন" onClick={() => respondToCustomer("দোকান কর্মী বলছেন: প্যাকেটের সিল, ব্যাচ, মেয়াদ ও অনুমোদিত লেবেল মিলিয়ে তারপর নথি রাখুন।", "guided")} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") respondToCustomer("দোকান কর্মী বলছেন: প্যাকেটের সিল, ব্যাচ, মেয়াদ ও অনুমোদিত লেবেল মিলিয়ে তারপর নথি রাখুন।", "guided"); }} style={{ cursor: "pointer" }}>
                   <circle cx="68" cy="42" r="28" fill="#9b6245"/><path d="M39 39Q42 3 69 12Q96 9 98 40Z" fill="#315c42"/><path d="M25 151Q22 83 68 78Q114 83 111 151Z" fill="#397b56"/><path d="M41 94L4 137M95 94L132 137" stroke="#9b6245" strokeWidth="15" strokeLinecap="round"/><path d="M48 151L40 204M88 151L98 204" stroke="#354c3d" strokeWidth="19" strokeLinecap="round"/>
                   <rect x="102" y="108" width="48" height="40" rx="5" fill="#fff8e8" stroke="#8a6544" strokeWidth="3"/><path d="M112 121H140M112 131H137" stroke="#397b56" strokeWidth="4"/>
                 </g>
@@ -126,20 +225,52 @@ export default function DealerSimulatorPage() {
                 <g transform="translate(575 320)">
                   <path d="M8 18Q8 0 27 0H65Q84 0 84 18V66H8Z" fill="#f0d9d1" stroke="#a65a4e" strokeWidth="4"/><path d="M16 17L74 63M74 17L16 63" stroke="#a65a4e" strokeWidth="4"/><text x="46" y="84" fill="#fff8e8" textAnchor="middle" fontSize="11" fontWeight="800">CHECK</text>
                 </g>
-                <g transform="translate(40 330)">
+                <g transform="translate(40 330)" role="button" tabIndex={0} aria-label="কৃষকের সঙ্গে কথা বলুন" onClick={() => respondToCustomer("কৃষক বলছেন: পাতায় দাগ বাড়ছে কি না, কবে শুরু হয়েছে এবং জমির কোন অংশে দেখা যাচ্ছে—এসব জানতে চান।", "listening")} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") respondToCustomer("কৃষক বলছেন: পাতায় দাগ বাড়ছে কি না, কবে শুরু হয়েছে এবং জমির কোন অংশে দেখা যাচ্ছে—এসব জানতে চান।", "listening"); }} style={{ cursor: "pointer" }}>
                   <circle cx="40" cy="25" r="23" fill="#9b6245"/><path d="M17 22Q18 -3 43 2Q62 7 63 25Z" fill="#315c42"/><path d="M5 115Q3 58 40 56Q77 58 75 115Z" fill="#326b9a"/><path d="M25 112L20 145M55 112L61 145" stroke="#354c3d" strokeWidth="14" strokeLinecap="round"/>
                 </g>
                 <rect x="735" y="290" width="135" height="130" rx="8" fill="#e6d6b7" stroke="#8a6544" strokeWidth="5"/><text x="802" y="320" fill="#315c42" fontSize="14" textAnchor="middle" fontWeight="800">নিরাপত্তা</text><path d="M758 340H846M758 354H846M758 368H832" stroke="#8a6544" strokeWidth="4"/>
               </svg>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {stock.map((item) => <button key={item.batch} type="button" onClick={() => setInspected(true)} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
+            <div className="mt-3 rounded-xl border border-[#b8d2c0] bg-white/95 p-3 shadow-sm" aria-live="polite">
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="inline-flex items-center gap-2 text-xs font-black text-[#164b38]"><MessageCircle className="h-4 w-4" /> কৃষক কাউন্টার · সরাসরি কথোপকথন</span><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${customerMood === "guided" ? "bg-[#e5f3e9] text-[#17603d]" : customerMood === "listening" ? "bg-[#fff2dc] text-[#8b5b19]" : "bg-[#edf2ee] text-[#60796a]"}`}>{customerMood === "guided" ? "পরবর্তী ধাপ বোঝানো হয়েছে" : customerMood === "listening" ? "তথ্য সংগ্রহ চলছে" : "কৃষক অপেক্ষায়"}</span></div>
+              <p className="mt-2 text-sm font-semibold leading-6 text-[#315c42]">{customerReply}</p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                <button type="button" onClick={() => respondToCustomer("ফসলের বয়স, লক্ষণ প্রথম কবে দেখা গেছে, কত গাছে ছড়িয়েছে এবং মাঠের ছবি দিন—আগে প্রেক্ষাপট বুঝি।", "listening")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">১ · মাঠের তথ্য জানতে চাই</button>
+                <button type="button" onClick={() => respondToCustomer("পণ্য নিয়ে আলোচনার আগে মূল প্যাকেটের অনুমোদিত লেবেল, নিবন্ধন, মেয়াদ ও সতর্কতা মিলিয়ে দেখছি।", "guided")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">২ · লেবেল যাচাই করি</button>
+                <button type="button" onClick={() => respondToCustomer("শুধু ছবি দেখে রোগ নিশ্চিত নয়। প্রয়োজনীয় তথ্যসহ স্থানীয় কৃষি সম্প্রসারণ সহায়তা নিন; অনুমান করে স্প্রে করবেন না।", "guided")} className="rounded-lg border border-[#cbded0] bg-[#f5faf6] px-3 py-2 text-left text-[11px] font-bold leading-5 text-[#315c42] hover:bg-[#eaf5ed]">৩ · নিরাপদ পরবর্তী পদক্ষেপ</button>
+              </div>
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="font-bold text-[#315c42]">দোকানের দৃশ্য · {stations[step].label}</span><span className="text-[#668074]">নমুনা পরিবেশ · বাস্তব লেনদেন নয়</span></div>
+            <p className="mt-2 text-[11px] text-[#71877c]" aria-live="polite">{progressMode === "loading" ? "অগ্রগতি যাচাই হচ্ছে…" : progressMode === "account" ? `অ্যাকাউন্টে স্বয়ংক্রিয়ভাবে সংরক্ষিত${progressSavedAt ? ` · সর্বশেষ ${new Date(progressSavedAt).toLocaleTimeString()}` : ""}` : "অতিথি হিসেবে অনুশীলন চলছে। অন্য ডিভাইসে অগ্রগতি নিতে সাইন ইন করুন।"}</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+              {stock.map((item) => <button key={item.batch} type="button" onClick={() => { setSelectedBatch(item.batch); setInspected(true); }} aria-pressed={selectedBatch === item.batch} className={`rounded-xl border-2 p-2 text-left transition hover:-translate-y-0.5 hover:shadow-md ${selectedBatch === item.batch ? "ring-2 ring-[#006a4e]" : ""} ${item.status === "sealed" ? "border-[#8bb99a] bg-[#edf7ef]" : "border-[#d5aa7e] bg-[#fff4e8]"}`}><span className="flex items-center justify-between gap-1 text-[10px] font-black"><Package className="h-4 w-4 shrink-0" /> নমুনা {item.name.slice(-1)}</span><span className="mt-1 block text-[10px] font-semibold text-[#557160]">{stockStatus[item.batch] === "quarantine" ? "কোয়ারেন্টাইন" : stockStatus[item.batch] === "simulated-sold" ? "নমুনা লেনদেন সম্পন্ন" : item.status === "sealed" ? "সিল অক্ষত" : item.status === "expired" ? "মেয়াদ পেরিয়েছে" : "প্যাকেট ক্ষতিগ্রস্ত"}</span></button>)}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#b6c9ba] bg-white/85 px-3 py-2 text-xs"><span className="inline-flex items-center gap-2 font-bold text-[#315c42]"><Activity className="h-4 w-4 text-[#006a4e]" /> দোকানের দৃশ্য · {stations[step].label}</span><span className="inline-flex items-center gap-1 text-[#668074]"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> সিমুলেশন সময় {clockLabel} · বাস্তব লেনদেন নয়</span></div>
           </div>
           <div className="border-t border-[#e4ece6] bg-[#fbfdfb] p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-[#a17b2c]">দৃশ্যের পরিস্থিতি</p><p className="mt-1 text-sm font-semibold text-[#244e38]">{stage.scene}</p></div><button type="button" onClick={() => setInspected((value) => !value)} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#bdd2c3] bg-white px-3 py-2 text-xs font-bold text-[#17603d]"><Eye className="h-4 w-4" /> {inspected ? "তথ্য লুকান" : "বিস্তারিত পরীক্ষা"}</button></div>
             {inspected && <div className="mt-3 grid gap-2 rounded-xl border border-[#d7e6da] bg-[#f0f7f2] p-3 sm:grid-cols-3">{stock.map((item) => <div key={item.batch} className="text-xs"><strong className="block">{item.name}</strong><span className="mt-1 block text-[#60796a]">{item.batch} · {item.expiry}</span><span className="mt-1 block text-[#39704f]">{item.note}</span></div>)}</div>}
           </div>
+          <section className="border-t border-[#e4ece6] bg-[#f7faf7] p-4 sm:p-5" aria-label="ইন্টারঅ্যাকটিভ দোকান পরিচালনা">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div><p className="text-xs font-extrabold text-[#a17b2c]">ইন্টারঅ্যাকটিভ কাজের জায়গা</p><h3 className="mt-1 text-lg font-black text-[#164b38]">নমুনা পণ্য পরিচালনা</h3></div>
+              <span className="rounded-full bg-[#e4f1e8] px-3 py-1 text-xs font-bold text-[#286444]">সব তথ্য কাল্পনিক</span>
+            </div>
+            <div className="mt-3 rounded-xl border border-[#d8e8de] bg-white p-3">
+              <p className="text-sm font-extrabold text-[#164b38]">{selectedStock.name} · {selectedStock.batch}</p>
+              <p className="mt-1 text-xs leading-5 text-[#587266]">মেয়াদ: {selectedStock.expiry} · {selectedStock.note}</p>
+              <p className="mt-2 text-xs font-bold text-[#006a4e]">বর্তমান অবস্থা: {selectedStatus === "quarantine" ? "বিক্রয় থেকে আলাদা / কোয়ারেন্টাইন" : selectedStatus === "simulated-sold" ? "কাল্পনিক অনুশীলনী লেনদেন সম্পন্ন" : "নমুনা স্টক"}</p>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {selectedStock.status !== "sealed" && selectedStatus !== "quarantine" && <button type="button" onClick={quarantineSelected} className="rounded-lg bg-[#9b542e] px-3 py-2 text-xs font-bold text-white">কোয়ারেন্টাইনে নিন</button>}
+              {selectedStock.status === "sealed" && <button type="button" onClick={() => { setLabelVerified(true); setLedger((current) => [...current, "নমুনা A-এর লেবেল যাচাই অনুশীলন সম্পন্ন"]); }} className="rounded-lg border border-[#a9cbb3] bg-[#eaf5ed] px-3 py-2 text-xs font-bold text-[#17603d]">{labelVerified ? "লেবেল যাচাই সম্পন্ন" : "লেবেল যাচাই সম্পন্ন করুন"}</button>}
+              {selectedStock.status === "sealed" && <button type="button" disabled={!labelVerified || selectedStatus !== "saleable"} onClick={completeSampleTransaction} className="rounded-lg bg-[#006a4e] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">নমুনা লেনদেন সম্পন্ন</button>}
+              <button type="button" onClick={receiveSample} className="rounded-lg border border-[#cdddcf] bg-white px-3 py-2 text-xs font-bold text-[#42634d]">ডেমো ডেলিভারি গ্রহণ</button>
+            </div>
+            <p className="mt-2 text-[11px] leading-5 text-[#71877c]">কোনো বাস্তব পণ্য বিক্রি বা সুপারিশ হয় না। “লেনদেন” কেবল শেখার জন্য কাল্পনিক রেকর্ড তৈরি করে।</p>
+            <div className="mt-4 rounded-xl border border-[#d8e8de] bg-white p-3">
+              <div className="flex items-center justify-between gap-2"><strong className="text-xs text-[#164b38]">দোকানের কার্যক্রম খাতা</strong><span className="text-[10px] text-[#71877c]">{ledger.length}টি রেকর্ড · {receivedSamples}টি ডেমো ডেলিভারি</span></div>
+              <ol className="mt-2 max-h-32 space-y-1 overflow-y-auto text-xs leading-5 text-[#587266]">{ledger.slice().reverse().map((entry, index) => <li key={`${entry}-${index}`} className="border-b border-[#eef3ef] pb-1">{entry}</li>)}</ol>
+            </div>
+          </section>
         </div>
 
         <div className="rounded-[1.75rem] border border-[#d5e1d7] bg-white p-5 shadow-sm sm:p-6">
