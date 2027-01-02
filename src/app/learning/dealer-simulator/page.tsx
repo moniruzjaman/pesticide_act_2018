@@ -69,11 +69,14 @@ export default function DealerSimulatorPage() {
     let active = true;
     fetch("/api/learning-progress", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) return null;
+        if (!response.ok) {
+          if (active) setProgressMode("local");
+          return null;
+        }
         return response.json();
       })
       .then((result) => {
-        if (!active) return;
+        if (!active || !result) return;
         const data = result?.progress?.data;
         if (data && typeof data === "object") {
           if (Number.isInteger(data.step)) setStep(Math.max(0, Math.min(3, data.step)));
