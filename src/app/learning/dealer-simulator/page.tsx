@@ -52,6 +52,7 @@ export default function DealerSimulatorPage() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [inspected, setInspected] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [guidedMode, setGuidedMode] = useState(true);
   const [selectedBatch, setSelectedBatch] = useState<string>("DEMO-A01");
   const [stockStatus, setStockStatus] = useState<Record<string, "saleable" | "quarantine" | "simulated-sold">>({
     "DEMO-A01": "saleable", "DEMO-B02": "saleable", "DEMO-C03": "saleable",
@@ -67,7 +68,7 @@ export default function DealerSimulatorPage() {
   const finished = stages.every((_, index) => Boolean(answers[index]));
   const goNext = () => { if (step < stages.length - 1) { setStep((value) => value + 1); setInspected(false); } };
   const restart = () => {
-    setStep(0); setAnswers({}); setInspected(false); setShowGuide(false);
+    setStep(0); setAnswers({}); setInspected(false); setShowGuide(false); setGuidedMode(true);
     setSelectedBatch("DEMO-A01");
     setStockStatus({ "DEMO-A01": "saleable", "DEMO-B02": "saleable", "DEMO-C03": "saleable" });
     setLabelVerified(false); setLedger(["দোকান খোলা হয়েছে · প্রশিক্ষণ সেশন শুরু"]); setReceivedSamples(0);
@@ -105,11 +106,11 @@ export default function DealerSimulatorPage() {
       </section>
 
       <section className="mt-5 rounded-2xl border border-[#c7dfcf] bg-white p-4 shadow-sm sm:p-5" aria-label="ধাপে ধাপে নির্দেশনা">
-        <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-extrabold text-[#a17b2c]">শুরু করার নির্দেশনা</p><h2 className="mt-1 text-lg font-black text-[#164b38]">গাইডেড শপ-ওয়াক</h2></div><button type="button" onClick={() => setShowGuide((value) => !value)} className="rounded-lg border border-[#bdd2c3] px-3 py-2 text-xs font-bold text-[#17603d]">{showGuide ? "গাইড বন্ধ" : "গাইড চালু"}</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-extrabold text-[#a17b2c]">শুরু করার নির্দেশনা</p><h2 className="mt-1 text-lg font-black text-[#164b38]">গাইডেড শপ-ওয়াক</h2></div><button type="button" onClick={() => setGuidedMode((value) => !value)} className="rounded-lg border border-[#bdd2c3] px-3 py-2 text-xs font-bold text-[#17603d]">{guidedMode ? "গাইড বন্ধ" : "গাইড চালু"}</button></div>
         <div className="mt-3 grid gap-2 sm:grid-cols-4">
-          {["নমুনা প্যাকেট নির্বাচন করুন","লেবেল ও মেয়াদ পরীক্ষা করুন","ত্রুটিপূর্ণ পণ্য আলাদা করুন","নথি ও কার্যক্রম খাতা পর্যালোচনা করুন"].map((instruction,index)=><div key={instruction} className={`rounded-xl p-3 ${showGuide ? "bg-[#eaf5ed]" : "bg-[#f3f7f4]"}`}><span className="text-[10px] font-black text-[#a17b2c]">ধাপ ০{index+1}</span><p className="mt-1 text-xs font-bold leading-5 text-[#315c42]">{instruction}</p></div>)}
+          {["নমুনা প্যাকেট নির্বাচন করুন","লেবেল ও মেয়াদ পরীক্ষা করুন","ত্রুটিপূর্ণ পণ্য আলাদা করুন","নথি ও কার্যক্রম খাতা পর্যালোচনা করুন"].map((instruction,index)=><div key={instruction} className={`rounded-xl p-3 ${guidedMode ? "bg-[#eaf5ed]" : "bg-[#f3f7f4]"}`}><span className="text-[10px] font-black text-[#a17b2c]">ধাপ ০{index+1}</span><p className="mt-1 text-xs font-bold leading-5 text-[#315c42]">{instruction}</p></div>)}
         </div>
-        <p className="mt-3 text-xs leading-5 text-[#587266]">{showGuide ? "গাইড চালু আছে: প্রতিটি স্টেশনে দৃশ্যের বস্তু নির্বাচন করুন, কাজটি সম্পন্ন করুন এবং ডান পাশের সিদ্ধান্ত-কার্ডে অনুশীলন করুন।" : "গাইড চালু করলে ধাপগুলো অনুসরণ করুন; চাইলে সরাসরি অনুশীলনও করতে পারেন।"}</p>
+        <p className="mt-3 text-xs leading-5 text-[#587266]">{guidedMode ? "গাইড চালু আছে: প্রতিটি স্টেশনে দৃশ্যের বস্তু নির্বাচন করুন, কাজটি সম্পন্ন করুন এবং ডান পাশের সিদ্ধান্ত-কার্ডে অনুশীলন করুন।" : "গাইড চালু করলে ধাপগুলো অনুসরণ করুন; চাইলে সরাসরি অনুশীলনও করতে পারেন।"}</p>
       </section>
 
       <section className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="সিমুলেশন স্টেশন">
