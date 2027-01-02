@@ -159,7 +159,7 @@ export default function DealerSimulatorPage() {
                   <rect x="360" y="99" width="48" height="35" rx="5" fill="#f3f0df"/><rect x="423" y="99" width="48" height="35" rx="5" fill="#d6e8d8"/><rect x="486" y="99" width="48" height="35" rx="5" fill="#f0d59a"/><rect x="549" y="99" width="48" height="35" rx="5" fill="#d8e6ed"/>
                   <rect x="360" y="149" width="48" height="35" rx="5" fill="#d8e6ed"/><rect x="423" y="149" width="48" height="35" rx="5" fill="#f3f0df"/><rect x="486" y="149" width="48" height="35" rx="5" fill="#d6e8d8"/><rect x="549" y="149" width="48" height="35" rx="5" fill="#f0d59a"/>
                 </g>
-                <g transform="translate(685 82)">
+                <g transform="translate(685 82)" role="button" tabIndex={0} aria-label="দোকান কর্মীর সঙ্গে কথা বলুন" onClick={() => respondToCustomer("দোকান কর্মী বলছেন: প্যাকেটের সিল, ব্যাচ, মেয়াদ ও অনুমোদিত লেবেল মিলিয়ে তারপর নথি রাখুন।", "guided")} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") respondToCustomer("দোকান কর্মী বলছেন: প্যাকেটের সিল, ব্যাচ, মেয়াদ ও অনুমোদিত লেবেল মিলিয়ে তারপর নথি রাখুন।", "guided"); }} style={{ cursor: "pointer" }}>
                   <circle cx="68" cy="42" r="28" fill="#9b6245"/><path d="M39 39Q42 3 69 12Q96 9 98 40Z" fill="#315c42"/><path d="M25 151Q22 83 68 78Q114 83 111 151Z" fill="#397b56"/><path d="M41 94L4 137M95 94L132 137" stroke="#9b6245" strokeWidth="15" strokeLinecap="round"/><path d="M48 151L40 204M88 151L98 204" stroke="#354c3d" strokeWidth="19" strokeLinecap="round"/>
                   <rect x="102" y="108" width="48" height="40" rx="5" fill="#fff8e8" stroke="#8a6544" strokeWidth="3"/><path d="M112 121H140M112 131H137" stroke="#397b56" strokeWidth="4"/>
                 </g>
@@ -178,7 +178,7 @@ export default function DealerSimulatorPage() {
                 <g transform="translate(575 320)">
                   <path d="M8 18Q8 0 27 0H65Q84 0 84 18V66H8Z" fill="#f0d9d1" stroke="#a65a4e" strokeWidth="4"/><path d="M16 17L74 63M74 17L16 63" stroke="#a65a4e" strokeWidth="4"/><text x="46" y="84" fill="#fff8e8" textAnchor="middle" fontSize="11" fontWeight="800">CHECK</text>
                 </g>
-                <g transform="translate(40 330)">
+                <g transform="translate(40 330)" role="button" tabIndex={0} aria-label="কৃষকের সঙ্গে কথা বলুন" onClick={() => respondToCustomer("কৃষক বলছেন: পাতায় দাগ বাড়ছে কি না, কবে শুরু হয়েছে এবং জমির কোন অংশে দেখা যাচ্ছে—এসব জানতে চান।", "listening")} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") respondToCustomer("কৃষক বলছেন: পাতায় দাগ বাড়ছে কি না, কবে শুরু হয়েছে এবং জমির কোন অংশে দেখা যাচ্ছে—এসব জানতে চান।", "listening"); }} style={{ cursor: "pointer" }}>
                   <circle cx="40" cy="25" r="23" fill="#9b6245"/><path d="M17 22Q18 -3 43 2Q62 7 63 25Z" fill="#315c42"/><path d="M5 115Q3 58 40 56Q77 58 75 115Z" fill="#326b9a"/><path d="M25 112L20 145M55 112L61 145" stroke="#354c3d" strokeWidth="14" strokeLinecap="round"/>
                 </g>
                 <rect x="735" y="290" width="135" height="130" rx="8" fill="#e6d6b7" stroke="#8a6544" strokeWidth="5"/><text x="802" y="320" fill="#315c42" fontSize="14" textAnchor="middle" fontWeight="800">নিরাপত্তা</text><path d="M758 340H846M758 354H846M758 368H832" stroke="#8a6544" strokeWidth="4"/>
