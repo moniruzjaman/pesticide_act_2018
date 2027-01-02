@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { signOut } from "next-auth/react";
 import {
   ArrowLeft, BookOpen, CheckCircle2, ClipboardCheck, ClipboardList,
   FileText, Leaf, Package, PackageCheck, RotateCcw, ShieldCheck,
@@ -153,7 +154,7 @@ export default function DealerSimulatorPage() {
     <header className="sticky top-0 z-20 border-b border-[#d4e2d7] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a href="/learning" className="inline-flex items-center gap-2 text-sm font-semibold text-[#006a4e]"><ArrowLeft className="h-4 w-4" /> শেখার কেন্দ্র</a>
-        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#668074]"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> LIVE SIMULATION</span><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {clockLabel}</span><span>কাল্পনিক দোকান</span><a href="/account" className="rounded-lg border border-[#bdd2c3] px-3 py-2 font-bold text-[#006a4e]">{progressMode === "account" ? "অ্যাকাউন্টে সংরক্ষিত" : "সাইন ইন / অ্যাকাউন্ট"}</a></div>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#668074]"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> LIVE SIMULATION</span><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {clockLabel}</span><span>কাল্পনিক দোকান</span>{progressMode === "account" ? <button type="button" onClick={() => signOut({ callbackUrl: "/account" })} className="rounded-lg border border-[#bdd2c3] px-3 py-2 font-bold text-[#006a4e]">সংরক্ষিত · সাইন আউট</button> : <a href="/account" className="rounded-lg border border-[#bdd2c3] px-3 py-2 font-bold text-[#006a4e]">সাইন ইন / অ্যাকাউন্ট</a>}</div>
       </div>
     </header>
 
