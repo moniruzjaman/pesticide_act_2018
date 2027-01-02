@@ -1,9 +1,9 @@
 "use client";
 import { FormEvent,useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter,useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 export default function AccountPage(){
- const router=useRouter(),search=useSearchParams();
+ const router=useRouter();
  const [mode,setMode]=useState<"signin"|"register">("signin"),[name,setName]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
  async function submit(event:FormEvent){
  event.preventDefault();setBusy(true);setMessage("");
@@ -12,7 +12,7 @@ export default function AccountPage(){
  const response=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,password})});
  const data=await response.json();if(!response.ok)throw new Error(data.error||"অ্যাকাউন্ট তৈরি করা যায়নি।");
  }
- const result=await signIn("credentials",{email,password,redirect:false,callbackUrl:search.get("callbackUrl")||"/learning/dealer-simulator"});
+ const result=await signIn("credentials",{email,password,redirect:false,callbackUrl:(typeof window!=="undefined"?new URLSearchParams(window.location.search).get("callbackUrl"):null)||"/learning/dealer-simulator"});
  if(result?.error)throw new Error("ইমেইল বা পাসওয়ার্ড সঠিক নয়।");
  router.push(result?.url||"/learning/dealer-simulator");router.refresh();
  }catch(error){setMessage(error instanceof Error?error.message:"আবার চেষ্টা করুন।");}finally{setBusy(false);}
